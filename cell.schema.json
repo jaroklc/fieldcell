@@ -165,7 +165,27 @@
         },
         "coordinates": {
           "type": "object",
-          "description": "Open map of dimension name to position. Keys should be FieldCell context terms (timeClaimedTrue, criterion, alternative, role) or absolute IRIs. At most one value may be an array; that dimension is the series axis. Author, creation time, and membership are cell fields, not required members of each coordinate.",
+          "description": "Open map of dimension name to position. Keys MUST be FieldCell context terms or absolute IRIs to ensure global reusability. At most one value may be an array; that dimension is the series axis. Author, creation time, and membership are cell fields, not required members of each coordinate.",
+          "propertyNames": {
+            "oneOf": [
+              {
+                "description": "Known FieldCell coordinate dimensions defined in the context",
+                "enum": [
+                  "criterion",
+                  "alternative",
+                  "role",
+                  "timeClaimedTrue",
+                  "author"
+                ]
+              },
+              {
+                "description": "Custom dimension as absolute IRI for global uniqueness and reusability",
+                "type": "string",
+                "pattern": "^https?://",
+                "format": "uri"
+              }
+            ]
+          },
           "additionalProperties": { "$ref": "#/$defs/coordinateValue" }
         },
         "seriesAxis": {
