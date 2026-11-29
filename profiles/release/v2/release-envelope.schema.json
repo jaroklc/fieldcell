@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/release/v2/release-envelope.schema.json",
+  "title": "FieldCell release envelope v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fcidpVersion", "keyId", "signer", "release", "signature"],
+  "properties": {
+    "fcidpVersion": { "const": "2" },
+    "keyId": { "type": "string", "minLength": 1 },
+    "signer": { "type": "string", "format": "uri" },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "subject",
+        "releaseUri",
+        "contentDigest",
+        "issuedAt",
+        "schema",
+        "context",
+        "contextDigest",
+        "fieldcell"
+      ],
+      "properties": {
+        "type": { "const": "FieldCellRelease" },
+        "subject": { "type": "string", "format": "uri" },
+        "releaseUri": { "type": "string", "format": "uri" },
+        "contentDigest": {
+          "type": "string",
+          "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$"
+        },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "schema": { "type": "string", "format": "uri" },
+        "context": { "type": "string", "format": "uri" },
+        "contextDigest": {
+          "type": "string",
+          "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$"
+        },
+        "fieldcell": { "type": "object" }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "fcidpVersion": "2",
+  "keyId": "example-key",
+  "signer": "https://keys.example.org/identities/mina",
+  "release": {
+    "type": "FieldCellRelease",
+    "subject": "https://example.org/c/01",
+    "releaseUri": "https://example.org/c/01/releases/jcs-sha256-_eiuGU6D1lRiyiDn03xBCg9JDp_2Ui-gfOjnrVm8Q-Q",
+    "contentDigest": "jcs-sha256-_eiuGU6D1lRiyiDn03xBCg9JDp_2Ui-gfOjnrVm8Q-Q",
+    "issuedAt": "2026-11-28T00:00:00.000Z",
+    "schema": "https://use.fieldcell.org/v0.6/cell.schema.json",
+    "context": "https://use.fieldcell.org/context.jsonld",
+    "contextDigest": "jcs-sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "fieldcell": {
+      "@context": "https://use.fieldcell.org/context.jsonld",
+      "id": "https://example.org/c/01",
+      "type": "Cell",
+      "coordinates": {
+        "role": "alternative"
+      }
+    }
+  },
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}

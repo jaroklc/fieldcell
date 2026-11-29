@@ -1,0 +1,75 @@
+{
+  "@context": "https://use.fieldcell.org/context.jsonld",
+  "id": "https://example.org/groups/country-gdp-decision",
+  "type": "CellGroup",
+  "label": "Country comparison on GDP",
+  "description": "United States and France are the alternatives. Gross domestic product is the criterion. Each measurement series pairs timeClaimedTrue with illustrative current-USD figures. These figures are not an IMF data extract.",
+  "coordinates": { "role": "group" },
+  "cells": [
+    {
+      "id": "http://www.wikidata.org/entity/Q30",
+      "type": "Cell",
+      "label": "United States",
+      "isPartOf": "https://example.org/groups/country-gdp-decision",
+      "coordinates": { "role": "alternative" }
+    },
+    {
+      "id": "http://www.wikidata.org/entity/Q142",
+      "type": "Cell",
+      "label": "France",
+      "isPartOf": "https://example.org/groups/country-gdp-decision",
+      "coordinates": { "role": "alternative" }
+    },
+    {
+      "id": "http://www.wikidata.org/entity/Q12638",
+      "type": "Cell",
+      "label": "Gross domestic product",
+      "isPartOf": "https://example.org/groups/country-gdp-decision",
+      "coordinates": { "role": "criterion" }
+    },
+    {
+      "id": "https://example.org/cells/usa-gdp-alternative",
+      "type": "Cell",
+      "author": { "id": "https://example.org/people/analyst" },
+      "dateCreated": "2024-10-01T00:00:00Z",
+      "citation": "https://www.imf.org/en/Publications/WEO",
+      "isPartOf": "https://example.org/groups/country-gdp-decision",
+      "coordinates": {
+        "role": "matrixCell",
+        "alternative": { "@id": "http://www.wikidata.org/entity/Q30" },
+        "criterion": { "@id": "http://www.wikidata.org/entity/Q12638" },
+        "timeClaimedTrue": ["2019", "2020", "2021"]
+      },
+      "seriesAxis": "timeClaimedTrue",
+      "value": {
+        "@type": "PropertyValue",
+        "unitText": "current USD",
+        "propertyID": "http://www.wikidata.org/entity/Q12638",
+        "description": "Illustrative United States GDP, paired by index with timeClaimedTrue.",
+        "value": [21439400, 21354100, 23594000]
+      }
+    },
+    {
+      "id": "https://example.org/cells/fra-gdp-alternative",
+      "type": "Cell",
+      "author": { "id": "https://example.org/people/analyst" },
+      "dateCreated": "2024-10-01T00:00:00Z",
+      "citation": "https://www.imf.org/en/Publications/WEO",
+      "isPartOf": "https://example.org/groups/country-gdp-decision",
+      "coordinates": {
+        "role": "matrixCell",
+        "alternative": { "@id": "http://www.wikidata.org/entity/Q142" },
+        "criterion": { "@id": "http://www.wikidata.org/entity/Q12638" },
+        "timeClaimedTrue": ["2019", "2020", "2021"]
+      },
+      "seriesAxis": "timeClaimedTrue",
+      "value": {
+        "@type": "PropertyValue",
+        "unitText": "current USD",
+        "propertyID": "http://www.wikidata.org/entity/Q12638",
+        "description": "Illustrative France GDP. The null keeps 2020 aligned and is a missing observation.",
+        "value": [2728850, null, 3012300]
+      }
+    }
+  ]
+}

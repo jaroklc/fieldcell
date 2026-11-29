@@ -32,9 +32,12 @@
     "additionalType": "schema:additionalType",
     "alternative": "fc:alternative",
     "criterion": "fc:criterion",
+    "stakeholder": "fc:stakeholder",
     "weight": "fc:weight",
     "matrixCell": "fc:matrixCell",
+    "reaction": "fc:reaction",
     "role": "fc:role",
+    "subject": "fc:subject",
     "externalReference": "fc:externalReference",
     "cells": {
       "@id": "fc:cells",

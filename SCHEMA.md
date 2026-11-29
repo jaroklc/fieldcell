@@ -15,10 +15,11 @@ A published document is either one cell, a cell group with member `cells`, or a 
 | `coordinates` | Open map from a dimension name to a position. |
 | `value` | Payload. Omitted on identity cells such as a criterion, an alternative, or a group root. |
 | `seriesAxis` | Name of the one coordinate whose value is an ordered array. Optional when that coordinate is the only array in the map. |
-| `author`, `dateCreated`, `citation` | Provenance of this fragment. |
+| `author`, `dateCreated`, `citation` | Provenance of this fragment. `citation` is the source of the claim (URI or free-text source). |
+| `externalReference` | A related resource that is not the claim’s source (link, dossier, related decision). |
 | `validFrom`, `validThrough` | Interval when the record is in effect. |
 | `isPartOf` | Membership or nesting. Several parents are an array. |
-| `label`, `description`, `comment`, `image` | Human-readable and mixed-form content. |
+| `label`, `description`, `comment`, `image` | Human-readable and mixed-form content. `image` is a URI. |
 | `cells` | Ordered publication list. Order is not a score. |
 
 `dateCreated` is when the cell was written. `validFrom` / `validThrough` bound the record. `timeClaimedTrue` is the time the statement is about, and it belongs in `coordinates` so it can be stepped along like any other dimension.
@@ -31,9 +32,30 @@ Each coordinate value is one of:
 - a reference, `{ "@id": "https://..." }` inside the coordinate map, or `{ "id": "https://..." }` where compaction has aliased it
 - an array of those, used only for the series axis
 
-Keys are matched literally. `timeClaimedTrue` and `fc:timeClaimedTrue` are different keys. Prefer a context term (`criterion`, `alternative`, `role`, `timeClaimedTrue`) or an absolute IRI. Unknown keys stay in the document.
+Keys are matched literally. `timeClaimedTrue` and `fc:timeClaimedTrue` are different keys. Prefer a context term (`criterion`, `alternative`, `stakeholder`, `role`, `subject`, `timeClaimedTrue`, `author`) or an absolute IRI. Unknown keys stay in the document.
 
-Recommended `role` literals are `group`, `criterion`, `alternative`, `weight`, `matrixCell`, `label`, and `entity`. Profiles may add roles. The historical Appendix C literal `fc:matrixCell` migrates to `matrixCell`.
+Recommended `role` literals are `group`, `criterion`, `alternative`, `stakeholder`, `weight`, `matrixCell`, `label`, `entity`, and `reaction`. Profiles may add roles. The historical Appendix C literal `fc:matrixCell` migrates to `matrixCell`. The context aliases `reaction` to `fc:reaction`; the compact role value remains the string `"reaction"`.
+
+### Reactions
+
+A reaction is its own cell so each author keeps attribution. Use a Schema.org Action type from the context as `type`: `LikeAction`, `DislikeAction`, `AgreeAction`, `DisagreeAction`, `EndorseAction`, or `WantAction`. Point at the target with the `subject` coordinate (a cell reference). Omit `value`. `subject` means aboutness, not `isPartOf` containment and not an RDF triple subject.
+
+```json
+{
+  "@context": "https://use.fieldcell.org/context.jsonld",
+  "id": "https://example.org/cells/like-avery",
+  "type": "LikeAction",
+  "author": { "id": "https://example.org/people/mina" },
+  "dateCreated": "2024-10-01T00:00:00Z",
+  "isPartOf": "https://example.org/cells/hiring",
+  "coordinates": {
+    "role": "reaction",
+    "subject": { "id": "https://example.org/cells/avery" }
+  }
+}
+```
+
+See `examples/annotated-alternative.json` for a group that pairs an annotated alternative with a reaction.
 
 ## Series: one varying dimension
 

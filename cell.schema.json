@@ -173,7 +173,9 @@
                 "enum": [
                   "criterion",
                   "alternative",
+                  "stakeholder",
                   "role",
+                  "subject",
                   "timeClaimedTrue",
                   "author"
                 ]
@@ -242,19 +244,39 @@
         },
         "citation": {
           "type": "string",
-          "description": "Source of the fragment."
+          "description": "Source of the claim (URI or free-text source). Distinct from externalReference."
         },
         "externalReference": {
           "type": "string",
-          "description": "External resource associated with this cell."
+          "format": "uri",
+          "description": "Related resource that is not the claim's source (link, dossier, related decision)."
         },
         "label": {
           "type": "string",
           "description": "Human-readable name. Renaming a label does not mint a new id."
         },
-        "description": { "type": "string" },
-        "comment": { "type": "string" },
-        "image": { "type": "string" },
+        "description": {
+          "type": "string",
+          "description": "Primary human-readable note on this cell."
+        },
+        "comment": {
+          "description": "Secondary remark; not a substitute for citation. A string or ordered list of remarks.",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          ]
+        },
+        "image": {
+          "description": "Image URI(s) for this cell.",
+          "oneOf": [
+            { "type": "string", "format": "uri" },
+            {
+              "type": "array",
+              "items": { "type": "string", "format": "uri" },
+              "minItems": 1
+            }
+          ]
+        },
         "additionalType": { "type": "string" },
         "cells": {
           "type": "array",

@@ -1,0 +1,37 @@
+{
+  "@context": "https://use.fieldcell.org/context.jsonld",
+  "id": "https://example.org/cells/hiring-annotated",
+  "type": "CellGroup",
+  "label": "Hiring (annotated)",
+  "description": "Group-level note on the decision.",
+  "author": { "id": "https://example.org/people/mina" },
+  "dateCreated": "2024-10-01T00:00:00Z",
+  "coordinates": { "role": "group" },
+  "cells": [
+    {
+      "id": "https://example.org/cells/avery",
+      "type": "Cell",
+      "label": "Avery",
+      "description": "Strong communicator; led the last search.",
+      "comment": "Interviewed twice.",
+      "citation": "https://example.org/sources/interview-notes",
+      "externalReference": "https://example.org/profiles/avery",
+      "image": "https://example.org/img/avery.jpg",
+      "author": { "id": "https://example.org/people/mina" },
+      "dateCreated": "2024-10-01T00:00:00Z",
+      "isPartOf": "https://example.org/cells/hiring-annotated",
+      "coordinates": { "role": "alternative" }
+    },
+    {
+      "id": "https://example.org/cells/like-avery",
+      "type": "LikeAction",
+      "author": { "id": "https://example.org/people/jun" },
+      "dateCreated": "2024-10-02T00:00:00Z",
+      "isPartOf": "https://example.org/cells/hiring-annotated",
+      "coordinates": {
+        "role": "reaction",
+        "subject": { "id": "https://example.org/cells/avery" }
+      }
+    }
+  ]
+}
