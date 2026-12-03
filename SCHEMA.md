@@ -6,7 +6,7 @@ The publication form is JSON that uses the terms in `context.jsonld`. JSON Schem
 
 ## Document shape
 
-A published document is either one cell, a cell group with member `cells`, or a flattened `@graph` of cells. Nested members omit `@context`. The root cites `https://use.fieldcell.org/context.jsonld`.
+A published document is either one cell, a cell group with member `cells`, or a flattened `@graph` of cells. Nested members omit `@context`. New signed releases cite the immutable `https://use.fieldcell.org/v0.6/context.jsonld`; existing documents using the unversioned `https://use.fieldcell.org/context.jsonld` remain valid.
 
 | Field | Role |
 |---|---|
@@ -174,7 +174,7 @@ The examples were checked with Ajv in strict draft 2020-12 mode and with jsonld.
 | Context version | JSON-LD 1.0 processing, while `@json` is a 1.1 feature | `@version: 1.1` |
 | Schema id | `https://use.fieldcell.org/cell.schema.json` | `https://use.fieldcell.org/v0.6/cell.schema.json` |
 
-The unversioned context URL in this repository is the proposed 0.6 context. Serve `historical/v0.5.2/context.jsonld` for existing 0.5.2 documents, and publish the 0.6 context at the versioned schema’s companion URL before replacing a live unversioned context. A context change alters the meaning of documents whose JSON did not change.
+The immutable 0.6 context is published at `https://use.fieldcell.org/v0.6/context.jsonld`. The unversioned compatibility URL currently has the same contents, but signed releases use the versioned URL and bind its canonical digest. Serve `historical/v0.5.2/context.jsonld` for existing 0.5.2 documents. A context change alters the meaning of documents whose JSON did not change.
 
 ## Left for a later profile
 

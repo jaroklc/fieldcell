@@ -4,17 +4,24 @@
   "title": "FieldCell document (0.6)",
   "description": "Authoring form for a FieldCell cell or cell group. Validate this shape after JSON-LD compaction with https://use.fieldcell.org/context.jsonld. Dimension keys live in coordinates. A series packs many observations that share every coordinate except one: that coordinate's value is an ordered array, and the cell value is an ordered array of the same length. See SCHEMA.md for alignment rules, nexting, and the 0.5.2 migration.",
   "$defs": {
+    "contextUrl": {
+      "description": "The immutable 0.6 context is preferred for signed releases. The unversioned compatibility URL remains valid for existing documents.",
+      "enum": [
+        "https://use.fieldcell.org/v0.6/context.jsonld",
+        "https://use.fieldcell.org/context.jsonld"
+      ]
+    },
     "context": {
-      "description": "The FieldCell context. An array may include extension contexts; one entry must be the FieldCell context URL.",
+      "description": "The FieldCell context. An array may include extension contexts; one entry must be a recognized FieldCell 0.6 context URL.",
       "oneOf": [
         {
-          "const": "https://use.fieldcell.org/context.jsonld"
+          "$ref": "#/$defs/contextUrl"
         },
         {
           "type": "array",
           "minItems": 1,
           "contains": {
-            "const": "https://use.fieldcell.org/context.jsonld"
+            "$ref": "#/$defs/contextUrl"
           }
         }
       ]

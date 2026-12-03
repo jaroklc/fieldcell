@@ -1,0 +1,66 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "schema": "http://schema.org/",
+    "fc": "https://use.fieldcell.org/",
+    "Cell": "fc:Cell",
+    "CellGroup": "fc:CellGroup",
+    "id": "@id",
+    "type": "@type",
+    "isPartOf": {
+      "@id": "schema:isPartOf",
+      "@type": "@id"
+    },
+    "coordinates": {
+      "@id": "fc:coordinates",
+      "@type": "@json"
+    },
+    "value": {
+      "@id": "fc:value",
+      "@type": "@json"
+    },
+    "seriesAxis": "fc:seriesAxis",
+    "PropertyValue": "schema:PropertyValue",
+    "propertyID": "schema:propertyID",
+    "unitText": "schema:unitText",
+    "unitCode": "schema:unitCode",
+    "minValue": "schema:minValue",
+    "maxValue": "schema:maxValue",
+    "citation": "schema:citation",
+    "dateCreated": "schema:dateCreated",
+    "author": "schema:author",
+    "additionalType": "schema:additionalType",
+    "alternative": "fc:alternative",
+    "criterion": "fc:criterion",
+    "stakeholder": "fc:stakeholder",
+    "weight": "fc:weight",
+    "matrixCell": "fc:matrixCell",
+    "reaction": "fc:reaction",
+    "role": "fc:role",
+    "subject": "fc:subject",
+    "externalReference": "fc:externalReference",
+    "cells": {
+      "@id": "fc:cells",
+      "@container": "@list"
+    },
+    "validFrom": {
+      "@id": "schema:validFrom",
+      "@type": "schema:DateTime"
+    },
+    "validThrough": {
+      "@id": "schema:validThrough",
+      "@type": "schema:DateTime"
+    },
+    "timeClaimedTrue": "fc:timeClaimedTrue",
+    "label": "schema:name",
+    "description": "schema:description",
+    "comment": "schema:comment",
+    "image": "schema:image",
+    "AgreeAction": "schema:AgreeAction",
+    "DisagreeAction": "schema:DisagreeAction",
+    "DislikeAction": "schema:DislikeAction",
+    "EndorseAction": "schema:EndorseAction",
+    "LikeAction": "schema:LikeAction",
+    "WantAction": "schema:WantAction"
+  }
+}
