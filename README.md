@@ -10,6 +10,8 @@ The FieldCell model is part of an initiative to enable global publication and re
 - `context.jsonld`: Proposed FieldCell 0.6 JSON-LD context.
 - `cell.schema.json`: Proposed FieldCell 0.6 JSON Schema for a cell or cell group.
 - `SCHEMA.md`: Authoring contract, series alignment, nexting, and the migration from 0.5.2.
+- `profiles/release/v2/`: Immutable, signed FieldCell release envelopes.
+- `profiles/package/v1/`: Offline package manifests, signed envelopes, and a deterministic fixture.
 - `examples/`: A GDP series, a two-country panel, a decision group, and invalid series documents.
 - `historical/v0.5.2/`: The previous schema and context, and a transcription of the dissertation’s Appendix C cell.
 - (TO DO) the project site https://use.fieldcell.org will publish the versioned context and schema.

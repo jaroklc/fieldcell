@@ -4,6 +4,10 @@ This branch proposes a 0.6 authoring contract for cells. It is aimed at implemen
 
 The publication form is JSON that uses the terms in `context.jsonld`. JSON Schema checks the document shape. `scripts/check-cell.mjs` checks series alignment. JSON-LD expansion checks identity and the predicates outside the coordinate map. Passing one layer does not pass the others.
 
+Signed publication uses the [release envelope v2](profiles/release/v2/README.md). Portable offline
+sets use the [package profile v1](profiles/package/v1/README.md), which binds release envelopes,
+resources, vocabulary pins, rights, provenance, and explicit verification keys.
+
 ## Document shape
 
 A published document is either one cell, a cell group with member `cells`, or a flattened `@graph` of cells. Nested members omit `@context`. New signed releases cite the immutable `https://use.fieldcell.org/v0.6/context.jsonld`; existing documents using the unversioned `https://use.fieldcell.org/context.jsonld` remain valid.

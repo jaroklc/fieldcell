@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/package/v1/package-envelope.schema.json",
+  "title": "FieldCell package envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fcidpVersion", "keyId", "signer", "package", "signature"],
+  "properties": {
+    "fcidpVersion": { "const": "2" },
+    "keyId": { "type": "string", "minLength": 1 },
+    "signer": { "type": "string", "format": "uri" },
+    "package": {
+      "$ref": "package-manifest.schema.json"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    }
+  }
+}

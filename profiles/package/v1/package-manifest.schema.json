@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/package/v1/package-manifest.schema.json",
+  "title": "FieldCell package manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "version",
+    "type",
+    "subject",
+    "packageUri",
+    "manifestDigest",
+    "issuedAt",
+    "vocabularies",
+    "roots",
+    "resources",
+    "dependencies",
+    "provenance",
+    "rights",
+    "trust"
+  ],
+  "properties": {
+    "profile": {
+      "const": "https://use.fieldcell.org/profiles/package/v1"
+    },
+    "version": { "const": "1" },
+    "type": { "const": "FieldCellPackage" },
+    "subject": { "$ref": "#/$defs/uri" },
+    "packageUri": { "$ref": "#/$defs/uri" },
+    "manifestDigest": { "$ref": "#/$defs/digest" },
+    "issuedAt": { "type": "string", "format": "date-time" },
+    "vocabularies": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/vocabularyPin" }
+    },
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/uri" }
+    },
+    "resources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/resource" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/dependency" }
+    },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "rights": { "$ref": "#/$defs/rights" },
+    "trust": { "$ref": "#/$defs/trust" }
+  },
+  "$defs": {
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$"
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "vocabularyPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "digest"],
+      "properties": {
+        "uri": { "$ref": "#/$defs/uri" },
+        "digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "releaseUri",
+        "contentDigest",
+        "locator",
+        "envelopeLocator"
+      ],
+      "properties": {
+        "subject": { "$ref": "#/$defs/uri" },
+        "releaseUri": { "$ref": "#/$defs/uri" },
+        "contentDigest": { "$ref": "#/$defs/digest" },
+        "locator": { "$ref": "#/$defs/locator" },
+        "envelopeLocator": { "$ref": "#/$defs/locator" }
+      }
+    },
+    "dependencyPins": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "releaseUri": { "$ref": "#/$defs/uri" },
+        "contentDigest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "resolution"],
+      "properties": {
+        "subject": { "$ref": "#/$defs/uri" },
+        "resolution": {
+          "enum": ["bundled", "external", "unresolved"]
+        },
+        "locator": { "$ref": "#/$defs/locator" },
+        "uri": { "$ref": "#/$defs/uri" },
+        "pins": { "$ref": "#/$defs/dependencyPins" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "resolution": { "const": "bundled" } },
+            "required": ["resolution"]
+          },
+          "then": {
+            "required": ["locator"],
+            "not": { "required": ["uri"] }
+          }
+        },
+        {
+          "if": {
+            "properties": { "resolution": { "const": "external" } },
+            "required": ["resolution"]
+          },
+          "then": {
+            "required": ["uri"],
+            "not": { "required": ["locator"] }
+          }
+        },
+        {
+          "if": {
+            "properties": { "resolution": { "const": "unresolved" } },
+            "required": ["resolution"]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["locator"] },
+                { "required": ["uri"] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["createdBy"],
+      "properties": {
+        "createdBy": { "$ref": "#/$defs/uri" },
+        "source": { "$ref": "#/$defs/uri" }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["license"],
+      "properties": {
+        "license": { "$ref": "#/$defs/uri" },
+        "attribution": { "type": "string" }
+      }
+    },
+    "trustKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyId", "signer", "algorithm", "publicKeyLocator"],
+      "properties": {
+        "keyId": { "type": "string", "minLength": 1 },
+        "signer": { "$ref": "#/$defs/uri" },
+        "algorithm": { "const": "Ed25519" },
+        "publicKeyLocator": { "$ref": "#/$defs/locator" }
+      }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys"],
+      "properties": {
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/trustKey" }
+        }
+      }
+    }
+  }
+}

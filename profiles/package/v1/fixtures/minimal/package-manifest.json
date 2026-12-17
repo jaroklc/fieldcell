@@ -1,0 +1,48 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/package/v1",
+  "version": "1",
+  "type": "FieldCellPackage",
+  "subject": "https://example.org/c/01",
+  "packageUri": "https://packages.example.org/fieldcell/minimal-v1",
+  "manifestDigest": "jcs-sha256-YXGeI2f4qS-le6aPwqz9HSFryohvc1uQehUvhlHNjNQ",
+  "issuedAt": "2026-12-17T00:00:00.000Z",
+  "vocabularies": [
+    {
+      "uri": "https://use.fieldcell.org/v0.6/context.jsonld",
+      "digest": "jcs-sha256-l6W5Kke19h7t0kjlbiOaYlR4qhkRkeodvF_ZDP-o2cY"
+    },
+    {
+      "uri": "https://use.fieldcell.org/v0.6/cell.schema.json",
+      "digest": "jcs-sha256-FsYeMOMfjk43bgAg8dRHAf0EYmEAo8AJwK8x7iOlAq8"
+    }
+  ],
+  "roots": [
+    "https://example.org/c/01"
+  ],
+  "resources": [
+    {
+      "subject": "https://example.org/c/01",
+      "releaseUri": "https://example.org/c/01/releases/jcs-sha256-9lWY6RG-r9EdLHmHeB2ScZ1CZEP4NnNOZ8wmxih-egw",
+      "contentDigest": "jcs-sha256-9lWY6RG-r9EdLHmHeB2ScZ1CZEP4NnNOZ8wmxih-egw",
+      "locator": "resources/fieldcell.json",
+      "envelopeLocator": "envelopes/fieldcell.release-envelope.json"
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "createdBy": "https://keys.example.org/identities/mina"
+  },
+  "rights": {
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "trust": {
+    "keys": [
+      {
+        "keyId": "example-key",
+        "signer": "https://keys.example.org/identities/mina",
+        "algorithm": "Ed25519",
+        "publicKeyLocator": "trust/example-key.public.jwk.json"
+      }
+    ]
+  }
+}
