@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/identity/v1/identity-profile.schema.json",
+  "title": "FieldCell identity profile v1",
+  "description": "Public, friendly presentation of one canonical FieldCell identity. The label is never an identifier.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "id", "status", "linkedAccounts", "updatedAt"],
+  "properties": {
+    "profile": { "const": "https://use.fieldcell.org/profiles/identity/v1" },
+    "type": { "const": "FieldCellIdentityProfile" },
+    "version": { "const": "1" },
+    "id": { "$ref": "#/$defs/httpsUri", "description": "Canonical FieldCell identity URI. MUST equal the URI the profile was resolved from." },
+    "status": { "enum": ["active", "suspended", "deactivated"] },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001F\\u007F-\\u009F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2069\\uFEFF]+$",
+      "description": "Owner-chosen display label in Unicode NFC. Not unique and not verified."
+    },
+    "image": { "$ref": "#/$defs/httpsUri", "description": "Optional HTTPS image URL chosen by the owner." },
+    "linkedAccounts": { "type": "array", "items": { "$ref": "#/$defs/linkedAccount" } },
+    "updatedAt": { "$ref": "#/$defs/utcDateTime" }
+  },
+  "$defs": {
+    "httpsUri": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+    "linkedAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linkId", "provider", "providerIssuer", "providerSubject", "status", "claimDigest", "issuedAt"],
+      "properties": {
+        "linkId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "provider": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" },
+        "providerIssuer": { "$ref": "#/$defs/httpsUri" },
+        "providerSubject": { "type": "string", "minLength": 1, "maxLength": 255, "pattern": "^[^\\u0000-\\u001F\\u007F]+$" },
+        "status": { "enum": ["active", "revoked"] },
+        "claimDigest": { "type": "string", "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$" },
+        "issuedAt": { "$ref": "#/$defs/utcDateTime" },
+        "revokedAt": { "$ref": "#/$defs/utcDateTime" }
+      },
+      "if": { "properties": { "status": { "const": "revoked" } } },
+      "then": { "required": ["revokedAt"] },
+      "else": { "not": { "required": ["revokedAt"] } }
+    },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

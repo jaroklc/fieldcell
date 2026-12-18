@@ -1,0 +1,197 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/identity/v1",
+  "description": "Deterministic identity-profile v1 conformance vectors. Test-only Ed25519 seeds: identity key A = 32 bytes of 0x09, identity key B = 0x0b, witness key = 0x0a, retired witness key = 0x0c.",
+  "identity": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+  "witness": "https://keys.example.org/witness",
+  "attestation": "link-attestation.json",
+  "claimDigest": "jcs-sha256-34PdE9Xs_1Ju_fFCHmt_ZAHfB1nInz66aQ-M1cfSi3o",
+  "consentSigningInput": "{\"claimDigest\":\"jcs-sha256-34PdE9Xs_1Ju_fFCHmt_ZAHfB1nInz66aQ-M1cfSi3o\",\"keyId\":\"6ad651eb7b4d1b75b61a13e956578a9dfaf0d4decde8b02a39ee60ac4d92051e\",\"profile\":\"https://use.fieldcell.org/profiles/identity/v1\",\"role\":\"consent\",\"signer\":\"https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1\",\"type\":\"FieldCellAccountLinkSignatureInput\"}",
+  "witnessSigningInput": "{\"claimDigest\":\"jcs-sha256-34PdE9Xs_1Ju_fFCHmt_ZAHfB1nInz66aQ-M1cfSi3o\",\"keyId\":\"af8b61467f0a761860183af33b0992c324aa31c5de21d77d486df7dc9f9936d5\",\"profile\":\"https://use.fieldcell.org/profiles/identity/v1\",\"role\":\"witness\",\"signer\":\"https://keys.example.org/witness\",\"type\":\"FieldCellAccountLinkSignatureInput\"}",
+  "keyIds": {
+    "identityKeyA": "6ad651eb7b4d1b75b61a13e956578a9dfaf0d4decde8b02a39ee60ac4d92051e",
+    "identityKeyB": "f13946dc8862447e6c5a1b081924919c0a9ff73ca1125d62af8b7871b4d10a4d",
+    "witness": "af8b61467f0a761860183af33b0992c324aa31c5de21d77d486df7dc9f9936d5",
+    "retiredWitness": "f98e04f53326e911d7744315d85451289885345fe0a1b267acbe303610d01d7f"
+  },
+  "linkCases": [
+    {
+      "name": "valid-active",
+      "attestation": "link-attestation.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": true,
+        "linkStatus": "active"
+      }
+    },
+    {
+      "name": "valid-after-consent-key-rotation",
+      "attestation": "link-attestation.json",
+      "identityKeys": "identity-keys.rotated.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": true,
+        "linkStatus": "active"
+      }
+    },
+    {
+      "name": "valid-but-revoked",
+      "attestation": "link-attestation.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.revoked.json",
+      "expect": {
+        "valid": true,
+        "linkStatus": "revoked"
+      }
+    },
+    {
+      "name": "valid-without-status",
+      "attestation": "link-attestation.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "expect": {
+        "valid": true,
+        "linkStatus": "unknown"
+      }
+    },
+    {
+      "name": "status-entry-digest-mismatch",
+      "attestation": "link-attestation.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.digest-mismatch.json",
+      "expect": {
+        "valid": true,
+        "linkStatus": "unknown"
+      }
+    },
+    {
+      "name": "claim-digest-mismatch",
+      "attestation": "invalid/claim-digest-mismatch.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "CLAIM_DIGEST_MISMATCH"
+      }
+    },
+    {
+      "name": "consent-over-other-digest",
+      "attestation": "invalid/consent-over-other-digest.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "BAD_CONSENT_SIGNATURE"
+      }
+    },
+    {
+      "name": "witness-signed-consent-role",
+      "attestation": "invalid/witness-wrong-role.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "BAD_WITNESS_SIGNATURE"
+      }
+    },
+    {
+      "name": "consent-key-not-active-at-issuance",
+      "attestation": "invalid/consent-key-not-active.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "CONSENT_KEY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "consent-signer-mismatch",
+      "attestation": "invalid/consent-signer-mismatch.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "CONSENT_SIGNER_MISMATCH"
+      }
+    },
+    {
+      "name": "witness-key-retired-before-issuance",
+      "attestation": "invalid/witness-key-retired.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "WITNESS_KEY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "status-url-mismatch",
+      "attestation": "invalid/status-url-mismatch.json",
+      "identityKeys": "identity-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "STATUS_URL_MISMATCH"
+      }
+    },
+    {
+      "name": "consent-key-unknown",
+      "attestation": "link-attestation.json",
+      "identityKeys": "witness-keys.json",
+      "witnessKeys": "witness-keys.json",
+      "statusList": "link-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "CONSENT_KEY_UNKNOWN"
+      }
+    }
+  ],
+  "profileCases": [
+    {
+      "name": "valid",
+      "profile": "profile.json",
+      "identity": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "resolved-for-other-identity",
+      "profile": "profile.json",
+      "identity": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W2",
+      "expect": {
+        "valid": false,
+        "reason": "PROFILE_ID_MISMATCH"
+      }
+    },
+    {
+      "name": "bidi-override-label",
+      "profile": "invalid/profile-bidi-label.json",
+      "identity": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+      "expect": {
+        "valid": false,
+        "reason": "INVALID_LABEL"
+      }
+    },
+    {
+      "name": "unnormalized-label",
+      "profile": "invalid/profile-unnormalized-label.json",
+      "identity": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+      "expect": {
+        "valid": false,
+        "reason": "INVALID_LABEL"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/identity/v1",
+  "type": "FieldCellWitnessKeys",
+  "version": "1",
+  "witness": "https://keys.example.org/witness",
+  "keys": [
+    {
+      "keyId": "af8b61467f0a761860183af33b0992c324aa31c5de21d77d486df7dc9f9936d5",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "Q6cucUQBdi32a2jCbfvfJoKq7J8kdOykYT5CSg-6_Tw"
+      },
+      "status": "active",
+      "activatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "keyId": "f98e04f53326e911d7744315d85451289885345fe0a1b267acbe303610d01d7f",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "C1E62bSSQBXKCQLtB5BE06xdvsIwbwaUjBDajrbjny0"
+      },
+      "status": "retired",
+      "activatedAt": "2025-01-01T00:00:00.000Z",
+      "retiredAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

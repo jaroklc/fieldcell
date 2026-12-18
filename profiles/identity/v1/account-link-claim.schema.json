@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/identity/v1/account-link-claim.schema.json",
+  "title": "FieldCell account-link claim v1",
+  "description": "The exact object whose RFC 8785 digest is signed by both the identity owner and the witness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "type",
+    "claimVersion",
+    "linkId",
+    "identity",
+    "witness",
+    "provider",
+    "providerIssuer",
+    "providerAudience",
+    "providerSubject",
+    "issuedAt",
+    "statusUrl"
+  ],
+  "properties": {
+    "profile": { "const": "https://use.fieldcell.org/profiles/identity/v1" },
+    "type": { "const": "FieldCellAccountLinkClaim" },
+    "claimVersion": { "const": "1" },
+    "linkId": { "$ref": "#/$defs/linkId" },
+    "identity": { "$ref": "#/$defs/httpsUri", "description": "Canonical FieldCell identity URI." },
+    "witness": { "$ref": "#/$defs/httpsUri", "description": "Witness URI; its keys resolve at {witness}/keys.json." },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$",
+      "description": "Short provider name, such as linkedin. Informational; identity is issuer plus subject."
+    },
+    "providerIssuer": { "$ref": "#/$defs/httpsUri", "description": "Validated OIDC iss claim." },
+    "providerAudience": { "$ref": "#/$defs/opaque", "description": "Validated OIDC aud (client id). Pairwise subjects are scoped to it." },
+    "providerSubject": { "$ref": "#/$defs/opaque", "description": "Validated OIDC sub claim. Never an email, name, or profile URL." },
+    "issuedAt": { "$ref": "#/$defs/utcDateTime" },
+    "statusUrl": { "$ref": "#/$defs/httpsUri", "description": "MUST equal {identity}/links/status.json." }
+  },
+  "$defs": {
+    "httpsUri": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+    "linkId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+    "opaque": { "type": "string", "minLength": 1, "maxLength": 255, "pattern": "^[^\\u0000-\\u001F\\u007F]+$" },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

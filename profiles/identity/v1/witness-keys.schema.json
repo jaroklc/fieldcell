@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/identity/v1/witness-keys.schema.json",
+  "title": "FieldCell witness keys v1",
+  "description": "Ed25519 keys an identity platform uses to witness account-link claims. Retired keys remain valid for claims issued while they were active; revoked keys are never valid.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "witness", "keys", "updatedAt"],
+  "properties": {
+    "profile": { "const": "https://use.fieldcell.org/profiles/identity/v1" },
+    "type": { "const": "FieldCellWitnessKeys" },
+    "version": { "const": "1" },
+    "witness": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+    "keys": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/key" } },
+    "updatedAt": { "$ref": "#/$defs/utcDateTime" }
+  },
+  "$defs": {
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyId", "jwk", "status", "activatedAt"],
+      "properties": {
+        "keyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "jwk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kty", "crv", "x"],
+          "properties": {
+            "kty": { "const": "OKP" },
+            "crv": { "const": "Ed25519" },
+            "x": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+            "kid": { "type": "string" }
+          }
+        },
+        "status": { "enum": ["active", "retired", "revoked"] },
+        "activatedAt": { "$ref": "#/$defs/utcDateTime" },
+        "retiredAt": { "$ref": "#/$defs/utcDateTime" },
+        "revokedAt": { "$ref": "#/$defs/utcDateTime" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "retired" } } },
+          "then": { "required": ["retiredAt"] }
+        },
+        {
+          "if": { "properties": { "status": { "const": "revoked" } } },
+          "then": { "required": ["revokedAt"] }
+        }
+      ]
+    },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "identityId": "01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+  "keys": [
+    {
+      "keyId": "6ad651eb7b4d1b75b61a13e956578a9dfaf0d4decde8b02a39ee60ac4d92051e",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "_RckOFqgx1tk-3jNYC-h2ZH96_drE8WO1wLqyDXp9hg",
+        "kid": "6ad651eb7b4d1b75b61a13e956578a9dfaf0d4decde8b02a39ee60ac4d92051e"
+      },
+      "status": "revoked",
+      "activatedAt": "2026-01-01T00:00:00.000Z",
+      "revokedAt": "2026-04-01T00:00:00.000Z"
+    },
+    {
+      "keyId": "f13946dc8862447e6c5a1b081924919c0a9ff73ca1125d62af8b7871b4d10a4d",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "Zr5-Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo",
+        "kid": "f13946dc8862447e6c5a1b081924919c0a9ff73ca1125d62af8b7871b4d10a4d"
+      },
+      "status": "active",
+      "activatedAt": "2026-03-01T00:00:00.000Z"
+    }
+  ],
+  "updatedAt": "2026-04-01T00:00:00.000Z"
+}

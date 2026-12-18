@@ -1,0 +1,32 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/identity/v1",
+  "type": "FieldCellAccountLinkAttestation",
+  "version": "1",
+  "claim": {
+    "profile": "https://use.fieldcell.org/profiles/identity/v1",
+    "type": "FieldCellAccountLinkClaim",
+    "claimVersion": "1",
+    "linkId": "01JKA2B4C6D8E0F2G4H6J8K0M2",
+    "identity": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+    "witness": "https://keys.example.org/witness",
+    "provider": "linkedin",
+    "providerIssuer": "https://www.linkedin.com/oauth",
+    "providerAudience": "86examplelinkedinclient",
+    "providerSubject": "782bbtaQ",
+    "issuedAt": "2026-02-01T12:00:00.000Z",
+    "statusUrl": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1/links/status.json"
+  },
+  "claimDigest": "jcs-sha256-34PdE9Xs_1Ju_fFCHmt_ZAHfB1nInz66aQ-M1cfSi3o",
+  "signatures": {
+    "consent": {
+      "signer": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+      "keyId": "f13946dc8862447e6c5a1b081924919c0a9ff73ca1125d62af8b7871b4d10a4d",
+      "signature": "8DIFsdUP3t1wC86kGvqP5qwLvK6SdFH1VFXyeoSulYOW5CwKRb7n_-jMsx-06AIfQWs_8q2-bJFT23nEQXFzBQ"
+    },
+    "witness": {
+      "signer": "https://keys.example.org/witness",
+      "keyId": "af8b61467f0a761860183af33b0992c324aa31c5de21d77d486df7dc9f9936d5",
+      "signature": "aiOlZlvI4HfMqF5U0Bo0xB0F8ffSQd2uO47U1SJX_Os_sl1W24p7Uf8Xn1nyrwWEsUh-SIV1f2maELJmu0saAw"
+    }
+  }
+}

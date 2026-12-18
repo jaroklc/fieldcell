@@ -1,0 +1,17 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/identity/v1",
+  "type": "FieldCellAccountLinkStatusList",
+  "version": "1",
+  "identity": "https://keys.example.org/01JFZ8K3M5N7P9Q1R3S5T7V9W1",
+  "links": [
+    {
+      "linkId": "01JKA2B4C6D8E0F2G4H6J8K0M2",
+      "claimDigest": "jcs-sha256-34PdE9Xs_1Ju_fFCHmt_ZAHfB1nInz66aQ-M1cfSi3o",
+      "status": "revoked",
+      "issuedAt": "2026-02-01T12:00:00.000Z",
+      "revokedAt": "2026-05-01T00:00:00.000Z",
+      "reason": "unlinked"
+    }
+  ],
+  "updatedAt": "2026-05-01T00:00:00.000Z"
+}
