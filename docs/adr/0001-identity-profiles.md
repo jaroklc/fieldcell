@@ -59,7 +59,8 @@ A link is valid only when two independent Ed25519 signatures cover the same clai
 1. **Consent**: the identity owner signs with an FC identity key. This proves the owner of the
    FieldCell identity agreed to the link. The platform cannot forge it.
 2. **Witness**: fcidp signs with its witness key after verifying the consent signature, the
-   provider's ID token, the state, nonce, and PKCE binding, and the uniqueness rule. This proves the
+   provider's ID token, the session binding (state, plus nonce and PKCE where the provider supports
+   them), and the uniqueness rule. This proves the
    provider authenticated that subject to the platform. The user cannot forge it.
 
 Each signature covers JCS bytes of `{profile, role, claimDigest, signer, keyId}`. Including `role`
@@ -94,7 +95,10 @@ revocation). Audit entries contain no OAuth tokens, codes, verifiers, or provide
 ### 7. OAuth material
 
 State, nonce, and PKCE verifier are random 256-bit values stored server-side with a short TTL and
-consumed exactly once. The authorization code and provider access token are used only in memory
+consumed exactly once. A witness must send the nonce and reject a mismatching one. It may accept an
+ID token without a nonce, or skip PKCE, only for a provider documented not to support them (LinkedIn
+omits the nonce from ID tokens and does not advertise PKCE). The witness must then document the
+residual code-injection risk. Owner consent before publication remains mandatory. The authorization code and provider access token are used only in memory
 during the token exchange and are never stored, logged, or published. Only the validated `iss`,
 `aud`, and `sub` leave the exchange. Provider display names, pictures, and email addresses are not
 requested or retained.
