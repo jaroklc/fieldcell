@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/identity/v1/account-link-status.schema.json",
+  "title": "FieldCell account-link status list v1",
+  "description": "Current status of every link ever attested for one identity. Entries are never removed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "identity", "links", "updatedAt"],
+  "properties": {
+    "profile": { "const": "https://use.fieldcell.org/profiles/identity/v1" },
+    "type": { "const": "FieldCellAccountLinkStatusList" },
+    "version": { "const": "1" },
+    "identity": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+    "links": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "updatedAt": { "$ref": "#/$defs/utcDateTime" }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linkId", "claimDigest", "status", "issuedAt"],
+      "properties": {
+        "linkId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "claimDigest": { "type": "string", "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$" },
+        "status": { "enum": ["active", "revoked"] },
+        "issuedAt": { "$ref": "#/$defs/utcDateTime" },
+        "revokedAt": { "$ref": "#/$defs/utcDateTime" },
+        "reason": { "enum": ["unlinked", "administrative"] }
+      },
+      "if": { "properties": { "status": { "const": "revoked" } } },
+      "then": { "required": ["revokedAt"] },
+      "else": { "not": { "anyOf": [{ "required": ["revokedAt"] }, { "required": ["reason"] }] } }
+    },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    }
+  }
+}
