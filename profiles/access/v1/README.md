@@ -47,9 +47,10 @@ historical key-validity policy is deferred to a later profile.
 
 ## Authority
 
-The **target authority** is the signer of the target's current authoritative release in the
-evaluating repository. For a target that has never been released, it is the repository's owner
-record. The authority implicitly holds every permission.
+The **target authority** is the identity the authoritative repository records as the target's
+controller, normally the identity that created it. Publishing a release, including by a principal
+holding `publish`, never changes the authority. Only a future authority-migration profile can
+change it. The authority implicitly holds every permission.
 
 A **delegate** holds a delegation that the authority signed, that has not been revoked, and for
 which `validFrom ≤ now < validUntil`. A delegate holds `manage` and may sign access and visibility

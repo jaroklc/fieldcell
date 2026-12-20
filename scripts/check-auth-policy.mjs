@@ -277,8 +277,8 @@ export function verifyAccessEnvelope({ envelope, keysByIdentity }) {
 /**
  * Resolve the effective policy state of one target.
  *
- * `authority` is the target authority (signer of the target's authoritative release, or the
- * repository owner of a never-released target). `baseVisibility` applies until a visibility policy
+ * `authority` is the target authority (the controller the authoritative repository records for the
+ * target; publishing never changes it). `baseVisibility` applies until a visibility policy
  * takes effect. Returns one outcome per input envelope ("effective" or a rejection reason) plus
  * the effective visibility, grants and delegates.
  */

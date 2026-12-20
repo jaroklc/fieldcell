@@ -81,10 +81,10 @@ Requirement keywords follow RFC 2119. Identifiers are stable for test traceabili
   `KEY_UNKNOWN`, `KEY_NOT_ACTIVE`, `BAD_SIGNATURE`.
 - **AUTH-5** Challenges are single-use: consumption is an atomic conditional delete, so concurrent
   replays yield exactly one token.
-- **AUTH-6** The access token is a JWT signed with a repository-held EdDSA key and has `iss` and `aud`
+- **AUTH-6** The access token is a JWT signed with a repository-held asymmetric key and has `iss` and `aud`
   equal to the repository audience, `sub` equal to the identity URI, plus `fc_key_id`, `iat`, `exp`, `jti`
   and `fc_auth: "v1"`. Lifetime is at most 15 minutes. There are no refresh tokens; clients re-run the
-  challenge. The token-signing private key lives in AWS Secrets Manager or KMS and is never logged.
+  challenge. trx2026 signs with an AWS KMS `ECC_NIST_P256` key (ES256), so the private key never leaves KMS.
 - **AUTH-7** A token is accepted only by the repository whose audience it names. Tokens from another
   repository, or Keycloak tokens presented as FC tokens, MUST be rejected.
 - **AUTH-8** Identity resolution is restricted to a configured allowlist of trusted identity bases
@@ -114,8 +114,8 @@ Resources:
 
 Authority:
 
-- **POL-7** The target authority is the signer of the target's current authoritative release in the
-  repository. For a target that has never been released, it is the repository owner record's identity URI.
+- **POL-7** The target authority is the controller identity URI the authoritative repository records for the
+  target (the owner record in trx2026). Publishing never changes it; only a future migration profile can.
 - **POL-8** `AccessPolicy`, `VisibilityPolicy` and `Delegation` are effective only if signed by the target
   authority, or by a delegate whose `Delegation` is valid, unrevoked and current at evaluation time.
   `Revocation` must be signed by the authority that signed the revoked resource, or by the target authority.

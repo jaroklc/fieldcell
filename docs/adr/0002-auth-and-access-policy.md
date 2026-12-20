@@ -65,9 +65,10 @@ of the target. Visibility `public` grants everyone `discover` and `read`. `unlis
 
 ### 6. Authority and delegation
 
-The target authority is the signer of the target's current authoritative release, or the
-repository's owner record before the first release. The authority may delegate `manage` for a
-bounded interval. Delegation depth is one. Revocations are signed by the authority, or by the
+The target authority is the controller the authoritative repository records for the target. Tying
+authority to the latest release signer was rejected, because anyone granted `publish` could then
+take control by publishing. Authority changes only through a future migration profile. The
+authority may delegate `manage` for a bounded interval. Delegation depth is one. Revocations are signed by the authority, or by the
 issuer of everything they revoke, and never rewrite history.
 
 ### 7. Groups are reserved
