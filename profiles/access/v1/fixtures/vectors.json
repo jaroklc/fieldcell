@@ -1,0 +1,473 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/access/v1",
+  "description": "Deterministic access v1 conformance vectors. Test-only Ed25519 seeds: owner = 32 bytes of 0x21, owner key activated 2026-07-01 = 0x27, delegate = 0x22, grantee = 0x23, stranger = 0x24.",
+  "identities": {
+    "owner": "https://keys.example.org/01JMA0000000000000000000A1",
+    "delegate": "https://keys.example.org/01JMA0000000000000000000B2",
+    "grantee": "https://id.other.example/01JMA0000000000000000000C3",
+    "stranger": "https://keys.example.org/01JMA0000000000000000000D4"
+  },
+  "identityKeys": {
+    "https://keys.example.org/01JMA0000000000000000000A1": "keys/owner.json",
+    "https://keys.example.org/01JMA0000000000000000000B2": "keys/delegate.json",
+    "https://id.other.example/01JMA0000000000000000000C3": "keys/grantee.json",
+    "https://keys.example.org/01JMA0000000000000000000D4": "keys/stranger.json"
+  },
+  "signingInput": "{\"keyId\":\"a7c03388e66bca1bcae7a0a2ef66362bd5e362657cf47664ad9658f7232aa5ea\",\"profile\":\"https://use.fieldcell.org/profiles/access/v1\",\"resourceDigest\":\"jcs-sha256-qLnSSqR6e0Jb24W76rY5L94TLCm47G4w2K7kTbM00mI\",\"resourceType\":\"FieldCellAccessPolicy\",\"signer\":\"https://keys.example.org/01JMA0000000000000000000A1\",\"type\":\"FieldCellAccessSignatureInput\"}",
+  "envelopeCases": [
+    {
+      "name": "owner-policy",
+      "envelope": "envelopes/owner-policy-v1.json",
+      "expect": {
+        "valid": true,
+        "release": "https://repo.example.org/g/01JMB0000000000000000000G1/policies/01JMD00000000000000000OWN1/releases/jcs-sha256-qLnSSqR6e0Jb24W76rY5L94TLCm47G4w2K7kTbM00mI"
+      }
+    },
+    {
+      "name": "delegation",
+      "envelope": "envelopes/delegation.json",
+      "expect": {
+        "valid": true,
+        "release": "https://repo.example.org/g/01JMB0000000000000000000G1/delegations/01JMD00000000000000000DEL1/releases/jcs-sha256-1Nmr699REGp7ZwhCV5351eu4ywf1L8NICbRJa8RYvuo"
+      }
+    },
+    {
+      "name": "revocation",
+      "envelope": "envelopes/revoke-delegation.json",
+      "expect": {
+        "valid": true,
+        "release": "https://repo.example.org/g/01JMB0000000000000000000G1/revocations/01JMD00000000000000000REV1/releases/jcs-sha256-7HVlFAv2zFPXjUAP_Lj7shJGyW3FHS5joLIOvJa6alw"
+      }
+    },
+    {
+      "name": "tampered-resource",
+      "envelope": "invalid/tampered-policy.json",
+      "expect": {
+        "valid": false,
+        "reason": "RESOURCE_DIGEST_MISMATCH"
+      }
+    },
+    {
+      "name": "cross-type-signature",
+      "envelope": "invalid/cross-type-signature.json",
+      "expect": {
+        "valid": false,
+        "reason": "BAD_SIGNATURE"
+      }
+    },
+    {
+      "name": "key-activated-after-issue",
+      "envelope": "invalid/late-key-policy.json",
+      "expect": {
+        "valid": false,
+        "reason": "KEY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "group-principal",
+      "envelope": "invalid/group-principal.json",
+      "expect": {
+        "valid": false,
+        "reason": "PRINCIPAL_UNSUPPORTED"
+      }
+    },
+    {
+      "name": "visibility-id-mismatch",
+      "envelope": "invalid/visibility-id-mismatch.json",
+      "expect": {
+        "valid": false,
+        "reason": "INVALID_RESOURCE"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "baseline",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "private",
+      "now": "2026-06-01T00:00:00.000Z",
+      "envelopes": [
+        "envelopes/owner-policy-v1.json",
+        "envelopes/owner-policy-v2.json",
+        "envelopes/visibility-unlisted.json",
+        "envelopes/delegation.json",
+        "envelopes/delegate-policy.json",
+        "invalid/stranger-policy.json",
+        "invalid/stranger-revocation.json",
+        "invalid/delegate-grants-publish.json",
+        "invalid/other-target-policy.json",
+        "invalid/group-principal.json",
+        "invalid/tampered-policy.json",
+        "invalid/cross-type-signature.json",
+        "invalid/late-key-policy.json"
+      ],
+      "expectOutcomes": {
+        "envelopes/owner-policy-v1.json": "STALE_SEQUENCE",
+        "envelopes/owner-policy-v2.json": "effective",
+        "envelopes/visibility-unlisted.json": "effective",
+        "envelopes/delegation.json": "effective",
+        "envelopes/delegate-policy.json": "effective",
+        "invalid/stranger-policy.json": "UNAUTHORIZED_ISSUER",
+        "invalid/stranger-revocation.json": "UNAUTHORIZED_ISSUER",
+        "invalid/delegate-grants-publish.json": "DELEGATE_PERMISSION_EXCEEDED",
+        "invalid/other-target-policy.json": "TARGET_MISMATCH",
+        "invalid/group-principal.json": "PRINCIPAL_UNSUPPORTED",
+        "invalid/tampered-policy.json": "RESOURCE_DIGEST_MISMATCH",
+        "invalid/cross-type-signature.json": "BAD_SIGNATURE",
+        "invalid/late-key-policy.json": "KEY_NOT_ACTIVE"
+      },
+      "expectVisibility": "unlisted",
+      "decisions": [
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000A1",
+          "permission": "publish",
+          "expect": {
+            "allow": true,
+            "reason": "OWNER"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000A1",
+          "permission": "manage",
+          "expect": {
+            "allow": true,
+            "reason": "OWNER"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000B2",
+          "permission": "manage",
+          "expect": {
+            "allow": true,
+            "reason": "DELEGATION"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000B2",
+          "permission": "publish",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://id.other.example/01JMA0000000000000000000C3",
+          "permission": "contribute",
+          "expect": {
+            "allow": true,
+            "reason": "GRANT"
+          }
+        },
+        {
+          "principal": "https://id.other.example/01JMA0000000000000000000C3",
+          "permission": "discover",
+          "expect": {
+            "allow": true,
+            "reason": "GRANT"
+          }
+        },
+        {
+          "principal": "https://id.other.example/01JMA0000000000000000000C3",
+          "permission": "manage",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://id.other.example/01JMA0000000000000000000C3",
+          "permission": "publish",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "discover",
+          "expect": {
+            "allow": true,
+            "reason": "GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "read",
+          "expect": {
+            "allow": true,
+            "reason": "VISIBILITY"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "contribute",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "manage",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "publish",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": null,
+          "permission": "read",
+          "expect": {
+            "allow": true,
+            "reason": "VISIBILITY"
+          }
+        },
+        {
+          "principal": null,
+          "permission": "discover",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "expired-delegation",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "private",
+      "now": "2027-02-01T00:00:00.000Z",
+      "envelopes": [
+        "envelopes/delegation.json",
+        "envelopes/delegate-policy.json"
+      ],
+      "expectOutcomes": {
+        "envelopes/delegation.json": "DELEGATION_NOT_CURRENT",
+        "envelopes/delegate-policy.json": "UNAUTHORIZED_ISSUER"
+      },
+      "expectVisibility": "private",
+      "decisions": [
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000B2",
+          "permission": "manage",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "discover",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "revoked-delegation",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "private",
+      "now": "2026-06-01T00:00:00.000Z",
+      "envelopes": [
+        "envelopes/delegation.json",
+        "envelopes/delegate-policy.json",
+        "envelopes/revoke-delegation.json"
+      ],
+      "expectOutcomes": {
+        "envelopes/delegation.json": "REVOKED",
+        "envelopes/delegate-policy.json": "UNAUTHORIZED_ISSUER",
+        "envelopes/revoke-delegation.json": "effective"
+      },
+      "expectVisibility": "private",
+      "decisions": [
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000B2",
+          "permission": "manage",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "discover",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "revocation-not-yet-effective",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "private",
+      "now": "2026-04-01T00:00:00.000Z",
+      "envelopes": [
+        "envelopes/delegation.json",
+        "envelopes/revoke-delegation.json"
+      ],
+      "expectOutcomes": {
+        "envelopes/delegation.json": "effective",
+        "envelopes/revoke-delegation.json": "NOT_YET_EFFECTIVE"
+      },
+      "expectVisibility": "private",
+      "decisions": [
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000B2",
+          "permission": "manage",
+          "expect": {
+            "allow": true,
+            "reason": "DELEGATION"
+          }
+        }
+      ]
+    },
+    {
+      "name": "revoked-policy-lineage",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "private",
+      "now": "2026-06-01T00:00:00.000Z",
+      "envelopes": [
+        "envelopes/owner-policy-v1.json",
+        "envelopes/owner-policy-v2.json",
+        "envelopes/revoke-owner-lineage.json"
+      ],
+      "expectOutcomes": {
+        "envelopes/owner-policy-v1.json": "REVOKED",
+        "envelopes/owner-policy-v2.json": "REVOKED",
+        "envelopes/revoke-owner-lineage.json": "effective"
+      },
+      "expectVisibility": "private",
+      "decisions": [
+        {
+          "principal": "https://id.other.example/01JMA0000000000000000000C3",
+          "permission": "read",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000A1",
+          "permission": "read",
+          "expect": {
+            "allow": true,
+            "reason": "OWNER"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sequence-conflict",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "private",
+      "now": "2026-06-01T00:00:00.000Z",
+      "envelopes": [
+        "invalid/sequence-conflict-a.json",
+        "invalid/sequence-conflict-b.json"
+      ],
+      "expectOutcomes": {
+        "invalid/sequence-conflict-a.json": "SEQUENCE_CONFLICT",
+        "invalid/sequence-conflict-b.json": "SEQUENCE_CONFLICT"
+      },
+      "expectVisibility": "private",
+      "decisions": [
+        {
+          "principal": "https://id.other.example/01JMA0000000000000000000C3",
+          "permission": "read",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        },
+        {
+          "principal": "https://keys.example.org/01JMA0000000000000000000D4",
+          "permission": "read",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "public-visibility",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "private",
+      "now": "2026-06-01T00:00:00.000Z",
+      "envelopes": [
+        "envelopes/visibility-unlisted.json",
+        "envelopes/visibility-public.json"
+      ],
+      "expectOutcomes": {
+        "envelopes/visibility-unlisted.json": "STALE_SEQUENCE",
+        "envelopes/visibility-public.json": "effective"
+      },
+      "expectVisibility": "public",
+      "decisions": [
+        {
+          "principal": null,
+          "permission": "discover",
+          "expect": {
+            "allow": true,
+            "reason": "VISIBILITY"
+          }
+        },
+        {
+          "principal": null,
+          "permission": "read",
+          "expect": {
+            "allow": true,
+            "reason": "VISIBILITY"
+          }
+        },
+        {
+          "principal": null,
+          "permission": "contribute",
+          "expect": {
+            "allow": false,
+            "reason": "NO_GRANT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "legacy-base-visibility",
+      "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+      "authority": "https://keys.example.org/01JMA0000000000000000000A1",
+      "baseVisibility": "public",
+      "now": "2026-06-01T00:00:00.000Z",
+      "envelopes": [],
+      "expectOutcomes": {},
+      "expectVisibility": "public",
+      "decisions": [
+        {
+          "principal": null,
+          "permission": "discover",
+          "expect": {
+            "allow": true,
+            "reason": "VISIBILITY"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/auth/v1",
+  "type": "FieldCellAuthenticationChallenge",
+  "version": "1",
+  "challengeId": "01JMC0000000000000000000E5",
+  "audience": "https://repo.example.org",
+  "identity": "https://id.other.example/01JMA0000000000000000000C3",
+  "nonce": "WlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlo",
+  "issuedAt": "2026-06-01T12:00:00.000Z",
+  "expiresAt": "2026-06-01T12:05:00.000Z"
+}

@@ -1,0 +1,22 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/access/v1",
+  "type": "FieldCellAccessEnvelope",
+  "version": "1",
+  "resource": {
+    "profile": "https://use.fieldcell.org/profiles/access/v1",
+    "type": "FieldCellRevocation",
+    "version": "1",
+    "id": "https://repo.example.org/g/01JMB0000000000000000000G1/revocations/01JMD00000000000000000REV3",
+    "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+    "issuer": "https://keys.example.org/01JMA0000000000000000000D4",
+    "issuedAt": "2026-05-01T00:00:00.000Z",
+    "revokes": "https://repo.example.org/g/01JMB0000000000000000000G1/policies/01JMD00000000000000000OWN1"
+  },
+  "resourceDigest": "jcs-sha256-odX8UA5snuc_NIKOwJoffSH5drJq6xQB4hS4sAUcaE8",
+  "release": "https://repo.example.org/g/01JMB0000000000000000000G1/revocations/01JMD00000000000000000REV3/releases/jcs-sha256-odX8UA5snuc_NIKOwJoffSH5drJq6xQB4hS4sAUcaE8",
+  "signature": {
+    "signer": "https://keys.example.org/01JMA0000000000000000000D4",
+    "keyId": "f1d00cfcc42ba863bdd3d98a8b330f0179e3c22a76f9d4f0aba1c6989eb432a5",
+    "signature": "pOrjzA7ULdLaTaOm--pa21FS6SUk-WdVHzsGdkgJOWNgLfMRY8cYaeOYF-BGzHTkHw7qGBGnnoIzloQ42G03BQ"
+  }
+}

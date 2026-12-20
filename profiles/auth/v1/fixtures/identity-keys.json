@@ -1,0 +1,39 @@
+{
+  "identityId": "01JMA0000000000000000000C3",
+  "keys": [
+    {
+      "keyId": "aa10b5ca47f20da459afc060ae12e1d92e66e65a017ca3453f09181d04f9dd8c",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "dPhc2jTRwnxGIUhHMekVecPZxs_A2UsoGqEekWIFiqk",
+        "kid": "aa10b5ca47f20da459afc060ae12e1d92e66e65a017ca3453f09181d04f9dd8c"
+      },
+      "status": "active",
+      "activatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "keyId": "9d9286a4bb6cf4258688b57145ce676e5f46d30f955596802931d5b7b701a8c5",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "vtfSq2aNo--tYTmY8G96v3h186a3Z3qfPOlH1313YKY",
+        "kid": "9d9286a4bb6cf4258688b57145ce676e5f46d30f955596802931d5b7b701a8c5"
+      },
+      "status": "revoked",
+      "activatedAt": "2026-01-01T00:00:00.000Z",
+      "revokedAt": "2026-03-01T00:00:00.000Z"
+    },
+    {
+      "keyId": "62eff0a4b41450b6522b91ad281b95f36936a31e45a1241af4981957b27c1ce6",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "kQnbVfeXl6OWRi-4lcKtzqfoaDwvMFbAelR1FVU3tz4",
+        "kid": "62eff0a4b41450b6522b91ad281b95f36936a31e45a1241af4981957b27c1ce6"
+      },
+      "status": "pending"
+    }
+  ],
+  "updatedAt": "2026-03-01T00:00:00.000Z"
+}

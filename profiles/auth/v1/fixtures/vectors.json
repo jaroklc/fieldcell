@@ -1,0 +1,283 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/auth/v1",
+  "description": "Deterministic auth v1 conformance vectors. Test-only Ed25519 seeds: grantee key = 32 bytes of 0x23, revoked key = 0x25, pending key = 0x26, unrelated key = 0x24.",
+  "audience": "https://repo.example.org",
+  "proof": "proof.json",
+  "challengeDigest": "jcs-sha256-u7xj50WIXHf1-mDtwGGte4FdeeyYfP8DKGTvN0DwRDY",
+  "signingInput": "{\"challengeDigest\":\"jcs-sha256-u7xj50WIXHf1-mDtwGGte4FdeeyYfP8DKGTvN0DwRDY\",\"keyId\":\"aa10b5ca47f20da459afc060ae12e1d92e66e65a017ca3453f09181d04f9dd8c\",\"profile\":\"https://use.fieldcell.org/profiles/auth/v1\",\"signer\":\"https://id.other.example/01JMA0000000000000000000C3\",\"type\":\"FieldCellAuthenticationSignatureInput\"}",
+  "keyIds": {
+    "active": "aa10b5ca47f20da459afc060ae12e1d92e66e65a017ca3453f09181d04f9dd8c",
+    "revoked": "9d9286a4bb6cf4258688b57145ce676e5f46d30f955596802931d5b7b701a8c5",
+    "pending": "62eff0a4b41450b6522b91ad281b95f36936a31e45a1241af4981957b27c1ce6"
+  },
+  "cases": [
+    {
+      "name": "valid",
+      "proof": "proof.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "valid-at-issue-time",
+      "proof": "proof.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:00:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "expired-at-expiry",
+      "proof": "proof.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "CHALLENGE_EXPIRED"
+      }
+    },
+    {
+      "name": "before-issue",
+      "proof": "proof.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T11:59:59.999Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "CHALLENGE_EXPIRED"
+      }
+    },
+    {
+      "name": "audience-mismatch",
+      "proof": "proof.json",
+      "audience": "https://other-repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "AUDIENCE_MISMATCH"
+      }
+    },
+    {
+      "name": "token-for-other-audience",
+      "proof": "invalid/other-audience.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "AUDIENCE_MISMATCH"
+      }
+    },
+    {
+      "name": "challenge-digest-mismatch",
+      "proof": "invalid/digest-mismatch.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "CHALLENGE_DIGEST_MISMATCH"
+      }
+    },
+    {
+      "name": "signer-mismatch",
+      "proof": "invalid/signer-mismatch.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "SIGNER_MISMATCH"
+      }
+    },
+    {
+      "name": "identity-base-not-trusted",
+      "proof": "proof.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "IDENTITY_UNTRUSTED"
+      }
+    },
+    {
+      "name": "identity-on-untrusted-host",
+      "proof": "invalid/untrusted-identity.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "IDENTITY_UNTRUSTED"
+      }
+    },
+    {
+      "name": "identity-suspended",
+      "proof": "proof.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.suspended.json",
+      "expect": {
+        "valid": false,
+        "reason": "IDENTITY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "identity-status-missing",
+      "proof": "proof.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "expect": {
+        "valid": false,
+        "reason": "IDENTITY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "key-unknown",
+      "proof": "invalid/unknown-key.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "KEY_UNKNOWN"
+      }
+    },
+    {
+      "name": "key-revoked",
+      "proof": "invalid/revoked-key.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "KEY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "key-pending",
+      "proof": "invalid/pending-key.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "KEY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "cross-type-signature",
+      "proof": "invalid/cross-type-signature.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "BAD_SIGNATURE"
+      }
+    },
+    {
+      "name": "lifetime-too-long",
+      "proof": "invalid/lifetime-too-long.json",
+      "audience": "https://repo.example.org",
+      "now": "2026-06-01T12:01:00.000Z",
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "identityKeys": "identity-keys.json",
+      "identityStatus": "identity-status.json",
+      "expect": {
+        "valid": false,
+        "reason": "INVALID_PROOF"
+      }
+    }
+  ]
+}

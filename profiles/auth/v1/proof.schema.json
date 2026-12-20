@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/auth/v1/proof.schema.json",
+  "title": "FieldCell authentication proof v1",
+  "description": "A challenge plus the FC identity key signature over the domain-separated signing input {type: FieldCellAuthenticationSignatureInput, profile, challengeDigest, signer, keyId}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "challenge", "challengeDigest", "signature"],
+  "properties": {
+    "profile": { "const": "https://use.fieldcell.org/profiles/auth/v1" },
+    "type": { "const": "FieldCellAuthenticationProof" },
+    "version": { "const": "1" },
+    "challenge": { "$ref": "https://use.fieldcell.org/profiles/auth/v1/challenge.schema.json" },
+    "challengeDigest": { "type": "string", "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$" },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signer", "keyId", "signature"],
+      "properties": {
+        "signer": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+        "keyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      }
+    }
+  }
+}
