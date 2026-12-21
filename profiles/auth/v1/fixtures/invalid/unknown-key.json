@@ -1,0 +1,22 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/auth/v1",
+  "type": "FieldCellAuthenticationProof",
+  "version": "1",
+  "challenge": {
+    "profile": "https://use.fieldcell.org/profiles/auth/v1",
+    "type": "FieldCellAuthenticationChallenge",
+    "version": "1",
+    "challengeId": "01JMC0000000000000000000E5",
+    "audience": "https://repo.example.org",
+    "identity": "https://id.other.example/01JMA0000000000000000000C3",
+    "nonce": "WlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlo",
+    "issuedAt": "2026-06-01T12:00:00.000Z",
+    "expiresAt": "2026-06-01T12:05:00.000Z"
+  },
+  "challengeDigest": "jcs-sha256-u7xj50WIXHf1-mDtwGGte4FdeeyYfP8DKGTvN0DwRDY",
+  "signature": {
+    "signer": "https://id.other.example/01JMA0000000000000000000C3",
+    "keyId": "f1d00cfcc42ba863bdd3d98a8b330f0179e3c22a76f9d4f0aba1c6989eb432a5",
+    "signature": "c3fDPkJrBTbvdBcYepemG3_Hgdx6ayCiGFTnJADMJDcnEsi8YZaWcI-Ake4CG_qZfYusW_3zRKbf3J8k4Q2QDQ"
+  }
+}

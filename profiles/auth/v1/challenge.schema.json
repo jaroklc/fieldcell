@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/auth/v1/challenge.schema.json",
+  "title": "FieldCell authentication challenge v1",
+  "description": "A single-use, audience-bound challenge a repository issues to an FC identity. expiresAt MUST be later than issuedAt and at most 300 seconds after it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "challengeId", "audience", "identity", "nonce", "issuedAt", "expiresAt"],
+  "properties": {
+    "profile": { "const": "https://use.fieldcell.org/profiles/auth/v1" },
+    "type": { "const": "FieldCellAuthenticationChallenge" },
+    "version": { "const": "1" },
+    "challengeId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+    "audience": {
+      "description": "The repository's canonical HTTPS origin, without path or trailing slash.",
+      "type": "string",
+      "pattern": "^https://[^/\\s?#]+$",
+      "maxLength": 2048
+    },
+    "identity": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+    "nonce": { "description": "256 random bits, unpadded base64url.", "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "issuedAt": { "$ref": "#/$defs/utcDateTime" },
+    "expiresAt": { "$ref": "#/$defs/utcDateTime" }
+  },
+  "$defs": {
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

@@ -13,6 +13,8 @@ The FieldCell model is part of an initiative to enable global publication and re
 - `profiles/release/v2/`: Immutable, signed FieldCell release envelopes.
 - `profiles/package/v1/`: Offline package manifests, signed envelopes, and a deterministic fixture.
 - `profiles/identity/v1/`: Friendly identity profiles and dual-attested external-account links, with conformance vectors.
+- `profiles/auth/v1/`: Proof-of-possession authentication of FC identities to repositories, with conformance vectors.
+- `profiles/access/v1/`: Signed, portable access policies, visibility, delegations and revocations, with decision scenarios.
 - `docs/adr/`: Architecture decisions, starting with identity profiles and account links.
 - `examples/`: A GDP series, a two-country panel, a decision group, and invalid series documents.
 - `historical/v0.5.2/`: The previous schema and context, and a transcription of the dissertation’s Appendix C cell.

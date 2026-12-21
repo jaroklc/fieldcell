@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/auth/v1/identity-status.schema.json",
+  "title": "FieldCell identity status document",
+  "description": "Published at {identity}/status.json. Only an identity with identityStatus active may authenticate. A key listed here with a status other than active MUST NOT authenticate.",
+  "type": "object",
+  "required": ["identityId", "identityStatus", "keys", "updatedAt"],
+  "properties": {
+    "identityId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+    "identityStatus": { "enum": ["active", "suspended"] },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["keyId", "status"],
+        "properties": {
+          "keyId": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "status": { "enum": ["pending", "active", "revoked"] }
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    }
+  }
+}

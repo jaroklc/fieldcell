@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/access/v1/revocation.schema.json",
+  "title": "FieldCell revocation v1",
+  "description": "Invalidates a delegation release or a whole policy lineage of the same target from issuedAt onward. id MUST be {target}/revocations/{segment} and revokes MUST start with {target}/. Signed by the target authority or by the issuer of every release it revokes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "id", "target", "issuer", "issuedAt", "revokes"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellRevocation" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "target": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuer": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "revokes": { "$ref": "common.schema.json#/$defs/httpsUri" }
+  }
+}

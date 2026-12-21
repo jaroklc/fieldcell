@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/access/v1/access-envelope.schema.json",
+  "title": "FieldCell access envelope v1",
+  "description": "A signed access-profile resource. resourceDigest is the JCS digest of resource; release is {resource.id}/releases/{resourceDigest}; signature.signer MUST equal resource.issuer and signs {type: FieldCellAccessSignatureInput, profile, resourceType, resourceDigest, signer, keyId}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "resource", "resourceDigest", "release", "signature"],
+  "properties": {
+    "profile": { "const": "https://use.fieldcell.org/profiles/access/v1" },
+    "type": { "const": "FieldCellAccessEnvelope" },
+    "version": { "const": "1" },
+    "resource": {
+      "oneOf": [
+        { "$ref": "https://use.fieldcell.org/profiles/access/v1/access-policy.schema.json" },
+        { "$ref": "https://use.fieldcell.org/profiles/access/v1/visibility-policy.schema.json" },
+        { "$ref": "https://use.fieldcell.org/profiles/access/v1/delegation.schema.json" },
+        { "$ref": "https://use.fieldcell.org/profiles/access/v1/revocation.schema.json" }
+      ]
+    },
+    "resourceDigest": { "type": "string", "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$" },
+    "release": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+/releases/jcs-sha256-[A-Za-z0-9_-]{43}$", "maxLength": 2048 },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signer", "keyId", "signature"],
+      "properties": {
+        "signer": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+        "keyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      }
+    }
+  }
+}

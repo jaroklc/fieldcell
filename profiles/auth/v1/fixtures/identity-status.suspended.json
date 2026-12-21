@@ -1,0 +1,19 @@
+{
+  "identityId": "01JMA0000000000000000000C3",
+  "identityStatus": "suspended",
+  "keys": [
+    {
+      "keyId": "aa10b5ca47f20da459afc060ae12e1d92e66e65a017ca3453f09181d04f9dd8c",
+      "status": "active"
+    },
+    {
+      "keyId": "9d9286a4bb6cf4258688b57145ce676e5f46d30f955596802931d5b7b701a8c5",
+      "status": "revoked"
+    },
+    {
+      "keyId": "62eff0a4b41450b6522b91ad281b95f36936a31e45a1241af4981957b27c1ce6",
+      "status": "pending"
+    }
+  ],
+  "updatedAt": "2026-05-01T00:00:00.000Z"
+}
