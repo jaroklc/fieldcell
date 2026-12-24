@@ -31,7 +31,7 @@ another repository audience fails.
 | Status privacy | Status is looked up by assertion ID only, where the ID contains a 128-bit random capability. The response carries only the assertion ID, a status and `checkedAt`. There is no lookup by group or member and no group-wide revision counter. |
 | Cross-repository resolution | Client-presented. The member obtains an assertion from the authoritative repository for a named audience and presents it to that audience, which binds it to the member's FC token subject. A repository never queries another repository about arbitrary identities. Same-repository groups use canonical memberships and `GroupClosure` directly, without assertions. |
 | Versioning | A new `profiles/access/v2` accepts `group` principals. Access v1 is unchanged and immutable: a v1 policy containing a `group` principal remains `PRINCIPAL_UNSUPPORTED`. New policies are created as v2. Groups, assertions, status and issuer keys are defined in a new `profiles/groups/v1`. |
-| fcidp | fcidp hosts no group artifacts. It vendors groups v1 and access v2, and adds assertion verification plus controller identity and status resolution to `@fcidp/crypto`. |
+| fcidp | fcidp hosts no group artifacts. It vendors groups v1 and adds assertion verification plus controller identity and status resolution to `@fcidp/crypto`. |
 | `private` visibility | The group's existence and display name are discoverable. Only the controller and managers see the roster, and each member sees only their own membership. |
 
 ## 3. Scope
@@ -42,7 +42,7 @@ another repository audience fails.
   issuer keys document, status document, verification order, fixtures, generator and checker.
 - `profiles/access/v2`: the access v1 resource set with `group` principals enabled, plus v1/v2
   coexistence rules and fixtures.
-- fcidp: vendored fixtures, `verifyMembershipAssertion`, controller identity and status resolution, docs.
+- fcidp: vendored groups v1 fixtures, `verifyMembershipAssertion`, controller identity and status resolution, docs.
 - trx2026: groups and memberships with `public`/`private`/`hidden` visibility (default `hidden`), an
   assertion issuer, a status endpoint, assertion presentation, the `GroupClosure` projection and its
   rebuild, group-aware `authorize`, access v2 policies in the Share UI, and a minimal group management UI.
@@ -149,7 +149,8 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
 
 ### 4.4 fcidp
 
-- **IDP-G1** Vendor `profiles/groups/v1` and `profiles/access/v2` fixtures byte-for-byte into `@fcidp/schemas`.
+- **IDP-G1** Vendor `profiles/groups/v1` fixtures byte-for-byte into `@fcidp/schemas`. fcidp evaluates no
+  access policies, so, as with access v1, it does not vendor access v2.
 - **IDP-G2** Add `verifyMembershipAssertion` to `@fcidp/crypto`, implementing ASR-4 with injected
   resolvers for issuer keys, controller status and assertion status, with conformance tests against
   the groups v1 vectors.
@@ -255,7 +256,7 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
 | Repository | Deliverable | Commit |
 | --- | --- | --- |
 | fieldcell | `profiles/groups/v1` and `profiles/access/v2`: README, schemas, fixtures, `vectors.json`, generator and checker scripts; ADR 0003 | `feat(fc-private-groups): define group membership assertion profile` |
-| fcidp | Vendored fixtures, `verifyMembershipAssertion`, controller identity and status resolution, docs | `feat(fc-private-groups): resolve controller identity and status` |
+| fcidp | Vendored groups v1 fixtures, `verifyMembershipAssertion`, controller identity and status resolution, docs | `feat(fc-private-groups): resolve controller identity and status` |
 | trx2026 | Vendored profiles, groups and memberships, issuer and status, presentation, `GroupClosure`, group-aware evaluator, UI, infra | `feat(fc-private-groups): enforce private group assertions` |
 
 Generators are deterministic and leave `git status` clean. Test-only Ed25519 seeds follow the
