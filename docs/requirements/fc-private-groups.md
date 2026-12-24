@@ -163,7 +163,8 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
 
 - **TRX-GRP-1** Canonical stores:
   - `AccessGroups`: group ID → controller, visibility, display name, created and updated timestamps.
-  - `GroupMemberships`: `(groupId, memberUri)` → role, membership revision, active flag, updatedAt, updatedBy.
+  - `AccessGroupMemberships`: `(groupId, memberUri)` → role, membership revision, active flag, updatedAt, updatedBy.
+    (`Memberships` already holds model-group cell order in trx2026, hence the prefix.)
   - `GroupMembershipEvents`: an append-only audit trail.
   These live in both the Dynamo and Memory stores.
 - **TRX-GRP-2** Endpoints: create a group, get its descriptor (GRP-4/5), update visibility or display
@@ -174,12 +175,12 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
   increment the member's revision and append an event in the same transaction.
 - **TRX-GRP-4** `GroupClosure` is a rebuildable projection `(memberUri, groupId) → role, membershipRevision`,
   with a GSI by group for roster reads by managers. A rebuild command deletes it and regenerates it from
-  `GroupMemberships`, and the result is identical to the incrementally maintained projection. This
+  `AccessGroupMemberships`, and the result is identical to the incrementally maintained projection. This
   follows `rebuild-grants-v2.ts`.
 
 ### 4.6 trx2026: assertion issuer and status
 
-- **TRX-ASR-1** `POST /groups/{id}/assertions` with `{audience}`, authenticated by Keycloak or an FC
+- **TRX-ASR-1** `POST /ag/{segment}/assertions` with `{audience}`, authenticated by Keycloak or an FC
   token, issues an assertion for the caller only, with the caller's current role and revision. A
   non-member gets the same `404` as for a nonexistent group. `audience` must be an HTTPS origin.
   The endpoint is rate-limited per identity and per source IP.
@@ -203,7 +204,7 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
   `PresentedAssertions` keyed by `(subject, groupId)` until `validUntil` (TTL). Verification failures
   return the ASR-4 code for that assertion only.
 - **TRX-RP-2** Group-derived principals for an actor are the union of local memberships (canonical
-  `GroupMemberships` for `read` and above, `GroupClosure` for `list` and `discover`) and the actor's
+  `AccessGroupMemberships` for `read` and above, `GroupClosure` for `list` and `discover`) and the actor's
   stored presented assertions. For `read` and above, each foreign assertion used gets a live status
   check (ASR-6). One failing group never fails other grant sources.
 - **TRX-RP-3** `AccessControl.authorize` remains the single evaluator. It evaluates access v1 and v2
@@ -250,6 +251,7 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
   v1 policy with a group principal.
 - **SEC-G6** Update the threat model with assertion theft within its lifetime, the cached-search
   window, issuer key compromise, and roster inference through the status endpoint, timing and listing joins.
+  The threat model lives in trx2026 `docs/aws-architecture.md` (section 13.1).
 
 ## 6. Deliverables and commits
 
