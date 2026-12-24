@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/groups/v1/common.schema.json",
+  "title": "FieldCell groups v1 shared definitions",
+  "$defs": {
+    "httpsUri": { "type": "string", "format": "uri", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+    "origin": {
+      "description": "A canonical HTTPS origin with no path, query or trailing slash.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/?#\\s]+$",
+      "maxLength": 2048
+    },
+    "groupId": {
+      "description": "{repository origin}/ag/{segment}.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/?#\\s]+/ag/[A-Za-z0-9_-]{1,64}$",
+      "maxLength": 2048
+    },
+    "assertionId": {
+      "description": "{group}/assertions/{capability}; the capability is 128 bits of CSPRNG output in base64url.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/?#\\s]+/ag/[A-Za-z0-9_-]{1,64}/assertions/[A-Za-z0-9_-]{22}$",
+      "maxLength": 2048
+    },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    },
+    "keyId": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "role": { "enum": ["manager", "member"] },
+    "profile": { "const": "https://use.fieldcell.org/profiles/groups/v1" },
+    "version": { "const": "1" }
+  }
+}

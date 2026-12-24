@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/groups/v1/assertion-envelope.schema.json",
+  "title": "FieldCell membership assertion envelope v1",
+  "description": "A signed membership assertion. assertionDigest is the JCS digest of assertion. signature.issuer MUST equal assertion.issuer and signs {type: FieldCellMembershipAssertionSignatureInput, profile, assertionDigest, issuer, keyId} with a key from {issuer}/.well-known/fieldcell/group-issuer-keys.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "assertion", "assertionDigest", "signature"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellMembershipAssertionEnvelope" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "assertion": { "$ref": "membership-assertion.schema.json" },
+    "assertionDigest": { "type": "string", "pattern": "^jcs-sha256-[A-Za-z0-9_-]{43}$" },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issuer", "keyId", "signature"],
+      "properties": {
+        "issuer": { "$ref": "common.schema.json#/$defs/origin" },
+        "keyId": { "$ref": "common.schema.json#/$defs/keyId" },
+        "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      }
+    }
+  }
+}

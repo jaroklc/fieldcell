@@ -1,0 +1,8 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/groups/v1",
+  "type": "FieldCellMembershipAssertionStatus",
+  "version": "1",
+  "assertion": "https://repo-a.example.org/ag/01JMF0000000000000000000H1/assertions/a2tra2tra2tra2tra2traw",
+  "status": "superseded",
+  "checkedAt": "2026-06-01T12:05:00.000Z"
+}

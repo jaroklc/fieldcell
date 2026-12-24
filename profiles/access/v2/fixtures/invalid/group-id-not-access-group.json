@@ -1,0 +1,31 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/access/v2",
+  "type": "FieldCellAccessEnvelope",
+  "version": "2",
+  "resource": {
+    "profile": "https://use.fieldcell.org/profiles/access/v2",
+    "type": "FieldCellAccessPolicy",
+    "version": "2",
+    "id": "https://repo.example.org/g/01JMB0000000000000000000G1/policies/01JMD00000000000000000GRP2",
+    "target": "https://repo.example.org/g/01JMB0000000000000000000G1",
+    "issuer": "https://keys.example.org/01JMA0000000000000000000A1",
+    "issuedAt": "2026-02-01T00:00:00.000Z",
+    "sequence": 1,
+    "grants": [
+      {
+        "principal": {
+          "type": "group",
+          "id": "https://repo-a.example.org/groups/01JMF0000000000000000000H1"
+        },
+        "permission": "read"
+      }
+    ]
+  },
+  "resourceDigest": "jcs-sha256-OXactiZdGADx8zv9DH1Fr_x-DrDcv_5c7-oLoH_jcu0",
+  "release": "https://repo.example.org/g/01JMB0000000000000000000G1/policies/01JMD00000000000000000GRP2/releases/jcs-sha256-OXactiZdGADx8zv9DH1Fr_x-DrDcv_5c7-oLoH_jcu0",
+  "signature": {
+    "signer": "https://keys.example.org/01JMA0000000000000000000A1",
+    "keyId": "a7c03388e66bca1bcae7a0a2ef66362bd5e362657cf47664ad9658f7232aa5ea",
+    "signature": "DYD4BcaSxohcest6fxLggwW1C8TFfTd0qgMlunxzPVxkh-OiZQIf3eLMwe-eHQHEU0xPky3IqR00GbvDDnJaAA"
+  }
+}

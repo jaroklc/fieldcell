@@ -1,7 +1,7 @@
 # ADR 0003: Private groups and membership assertions
 
 - Status: Accepted for phase `fc-private-groups`
-- Normative profiles (to be written): `profiles/groups/v1`, `profiles/access/v2`
+- Normative profiles: [`profiles/groups/v1`](../../profiles/groups/v1/README.md), [`profiles/access/v2`](../../profiles/access/v2/README.md)
 - Requirements: [`docs/requirements/fc-private-groups.md`](../requirements/fc-private-groups.md)
 - Implementations: trx2026 (group authority, assertion issuer, relying-party enforcement), fcidp
   (assertion verifier, controller identity and status resolution)
@@ -80,7 +80,9 @@ Rather than reinterpret v1, access v2 repeats the v1 rules under a new profile U
 be confused. Repositories keep verifying v1 releases, and new policies are signed as v2. Both
 versions share lineage IDs and sequence numbers, so the head of a lineage is its highest-sequence
 release of either version, and delegations and revocations apply across versions. An owner can
-therefore move a lineage to v2 by signing the next sequence, without a migration step. A group
+therefore move a lineage to v2 by signing the next sequence, without a migration step. A
+repository that does not implement v2 must reject v2 releases rather than skip them, because
+skipping a v2 head would fall back to an earlier v1 release. A group
 grant applies to every current member of any role. Delegates still cannot grant `publish`.
 
 ### 8. GroupClosure is a projection

@@ -1,0 +1,17 @@
+{
+  "identityId": "01JMA0000000000000000000A1",
+  "keys": [
+    {
+      "keyId": "a7c03388e66bca1bcae7a0a2ef66362bd5e362657cf47664ad9658f7232aa5ea",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs",
+        "kid": "a7c03388e66bca1bcae7a0a2ef66362bd5e362657cf47664ad9658f7232aa5ea"
+      },
+      "status": "active",
+      "activatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

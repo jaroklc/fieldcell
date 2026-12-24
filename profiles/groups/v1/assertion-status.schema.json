@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/groups/v1/assertion-status.schema.json",
+  "title": "FieldCell membership assertion status v1",
+  "description": "Served unauthenticated at {assertion id}/status with Cache-Control: no-store. An unknown or purged assertion ID reports expired, identical to an expired assertion. superseded: the member's revision has moved on. revoked: the member was removed, the group was deleted, or the controller is no longer active.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "assertion", "status", "checkedAt"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellMembershipAssertionStatus" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "assertion": { "$ref": "common.schema.json#/$defs/assertionId" },
+    "status": { "enum": ["valid", "superseded", "revoked", "expired"] },
+    "checkedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" }
+  }
+}

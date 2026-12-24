@@ -1,8 +1,9 @@
 # `fc-private-groups` requirements
 
 Status: accepted; design questions resolved on 2026-12-24 (sections 2 and 8). Normative detail moves to
-[ADR 0003](../adr/0003-private-groups-and-membership-assertions.md), `profiles/groups/v1` and
-`profiles/access/v2`; where they differ from this document, they win.
+[ADR 0003](../adr/0003-private-groups-and-membership-assertions.md),
+[`profiles/groups/v1`](../../profiles/groups/v1/README.md) and
+[`profiles/access/v2`](../../profiles/access/v2/README.md); where they differ from this document, they win.
 Phase: P5 "Private groups and assertions" of the FieldCell ecosystem implementation plan
 Builds on: `milestone/fc-auth-policy` (fieldcell `5890667`, fcidp `287dc69`, trx2026 `4f5e284`). P4
 Stage B (`POLICY_ENFORCE=on`) is deployed to trx2026 production, so every change here must leave
@@ -131,16 +132,20 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
   verification order, authority and decision rules as access v1, with profile URI
   `https://use.fieldcell.org/profiles/access/v2`. Domain separation therefore covers v1 versus v2.
 - **AV2-2** A v2 grant principal is `{type: "identity", id}` or `{type: "group", id}`, where a group `id`
-  matches GRP-1. A v2 verifier accepts both types. Any other type is `PRINCIPAL_UNSUPPORTED`.
+  matches GRP-1. A v2 verifier accepts both types. Any other type, or a group `id` outside GRP-1,
+  fails the shape check (`INVALID_RESOURCE`).
 - **AV2-3** A group grant gives the permission to every identity holding a current, valid membership of
   any role in that group (GRP-3, ASR-6), and the decision reports reason `GROUP_GRANT` with the group ID.
   Delegate limits are unchanged: a delegate may not grant `publish` to anyone, including a group.
 - **AV2-4** v1 and v2 releases share lineage IDs and sequence space. The head of a lineage is
   the highest-sequence verified release of either version, and v1 delegations and revocations remain
-  effective for v2 releases (and the reverse). A v1 verifier that sees a v2 release treats it as an
-  unsupported profile, so the lineage contributes nothing there.
+  effective for v2 releases (and the reverse). Ignoring a v2 head would fall back to an earlier v1
+  release, which ADR 0002 forbids. So a repository that does not implement v2 MUST reject v2 releases
+  at ingestion (`PROFILE_UNSUPPORTED`), and a repository that stores v2 releases MUST evaluate the
+  target with a v2 verifier.
 - **AV2-5** The v1 fixture `group-principal.json` stays `PRINCIPAL_UNSUPPORTED` under v1. The v2 fixtures
-  include the same grant set as an accepted v2 policy, plus group-grant decision scenarios.
+  include a v1 policy with a group principal (still `PRINCIPAL_UNSUPPORTED`), accepted v2 group grants
+  using GRP-1 group IDs, cross-version lineage, delegation and revocation, and group-grant decision scenarios.
 
 ### 4.4 fcidp
 
@@ -254,9 +259,9 @@ rules CR-1 to CR-3 from `fc-auth-policy` apply unchanged.
 | trx2026 | Vendored profiles, groups and memberships, issuer and status, presentation, `GroupClosure`, group-aware evaluator, UI, infra | `feat(fc-private-groups): enforce private group assertions` |
 
 Generators are deterministic and leave `git status` clean. Test-only Ed25519 seeds follow the
-access v1 convention: `0x21` group controller and target owner, `0x23` member, `0x24` stranger, `0x25`
-a removed member, and `0x31` repository assertion issuer A. trx2026 and fcidp vendor fixtures
-byte-for-byte.
+access v1 convention: `0x21` group controller and target owner, `0x22` delegate, `0x23` member, `0x24`
+stranger (also the unrelated key), `0x31` repository assertion issuer A, and `0x32` issuer A's retired
+key. trx2026 and fcidp vendor fixtures byte-for-byte.
 
 ## 7. Definition of done
 

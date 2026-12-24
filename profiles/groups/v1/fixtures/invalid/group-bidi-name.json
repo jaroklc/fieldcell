@@ -1,0 +1,9 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/groups/v1",
+  "type": "FieldCellGroup",
+  "version": "1",
+  "id": "https://repo-a.example.org/ag/01JMF0000000000000000000H1",
+  "controller": "https://keys.example.org/01JMA0000000000000000000A1",
+  "visibility": "private",
+  "displayName": "Team‮"
+}
