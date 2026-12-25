@@ -1,0 +1,711 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/groups/v1",
+  "description": "Deterministic groups v1 conformance vectors. Test-only Ed25519 seeds: repository A assertion issuer = 32 bytes of 0x31, its retired key = 0x32, unrelated key = 0x24. Repository B (https://repo.example.org) is the relying audience.",
+  "identities": {
+    "controller": "https://keys.example.org/01JMA0000000000000000000A1",
+    "delegate": "https://keys.example.org/01JMA0000000000000000000B2",
+    "member": "https://id.other.example/01JMA0000000000000000000C3",
+    "stranger": "https://keys.example.org/01JMA0000000000000000000D4"
+  },
+  "repositories": {
+    "issuer": "https://repo-a.example.org",
+    "audience": "https://repo.example.org",
+    "other": "https://repo-c.example.org"
+  },
+  "groups": [
+    "https://repo-a.example.org/ag/01JMF0000000000000000000H1",
+    "https://repo-a.example.org/ag/01JMF0000000000000000000H2"
+  ],
+  "assertion": "assertion.json",
+  "assertionDigest": "jcs-sha256-2d8_gK3-Qc2wieQ8-2h2VhhQxnLWUJFpUtwPKZqjYvE",
+  "signingInput": "{\"assertionDigest\":\"jcs-sha256-2d8_gK3-Qc2wieQ8-2h2VhhQxnLWUJFpUtwPKZqjYvE\",\"issuer\":\"https://repo-a.example.org\",\"keyId\":\"e97f09bf9f520a43bcaa231359f3207a0b8c7e53436ffd8dff7287c31097e3fc\",\"profile\":\"https://use.fieldcell.org/profiles/groups/v1\",\"type\":\"FieldCellMembershipAssertionSignatureInput\"}",
+  "keyIds": {
+    "issuer": "e97f09bf9f520a43bcaa231359f3207a0b8c7e53436ffd8dff7287c31097e3fc",
+    "issuerRetired": "e7d0982e2e56e5c8bec2759cbfb330ad4335fa1ebbb28a23ecac4b8664a7ff86"
+  },
+  "documentCases": [
+    {
+      "name": "hidden-group",
+      "kind": "group",
+      "document": "groups/hidden.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "private-group",
+      "kind": "group",
+      "document": "groups/private.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "public-group",
+      "kind": "group",
+      "document": "groups/public.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "descriptor-never-carries-members",
+      "kind": "group",
+      "document": "invalid/group-with-members.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "model-group-id-is-not-a-group",
+      "kind": "group",
+      "document": "invalid/group-model-group-id.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "bidi-display-name",
+      "kind": "group",
+      "document": "invalid/group-bidi-name.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "issuer-keys",
+      "kind": "issuerKeys",
+      "document": "issuer-keys.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "status-valid",
+      "kind": "status",
+      "document": "status/valid.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "status-revoked",
+      "kind": "status",
+      "document": "status/revoked.json",
+      "expect": {
+        "valid": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "valid-for-search",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "valid-at-issue-time",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:00:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "valid-on-open",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": "status/valid.json",
+      "requireStatus": true,
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "cached-search-after-removal",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": "status/revoked.json",
+      "requireStatus": false,
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "open-after-removal",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": "status/revoked.json",
+      "requireStatus": true,
+      "expect": {
+        "valid": false,
+        "reason": "ASSERTION_REVOKED"
+      }
+    },
+    {
+      "name": "open-after-role-change",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": "status/superseded.json",
+      "requireStatus": true,
+      "expect": {
+        "valid": false,
+        "reason": "ASSERTION_SUPERSEDED"
+      }
+    },
+    {
+      "name": "open-with-unknown-status",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": "status/expired.json",
+      "requireStatus": true,
+      "expect": {
+        "valid": false,
+        "reason": "ASSERTION_EXPIRED"
+      }
+    },
+    {
+      "name": "open-status-unavailable",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": true,
+      "expect": {
+        "valid": false,
+        "reason": "STATUS_UNAVAILABLE"
+      }
+    },
+    {
+      "name": "open-status-for-other-assertion",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": "status/other-assertion.json",
+      "requireStatus": true,
+      "expect": {
+        "valid": false,
+        "reason": "STATUS_UNAVAILABLE"
+      }
+    },
+    {
+      "name": "replay-at-other-repository",
+      "assertion": "assertion.json",
+      "audience": "https://repo-c.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "AUDIENCE_MISMATCH"
+      }
+    },
+    {
+      "name": "issued-for-other-repository",
+      "assertion": "assertion-for-repo-c.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "AUDIENCE_MISMATCH"
+      }
+    },
+    {
+      "name": "issued-for-other-repository-at-that-repository",
+      "assertion": "assertion-for-repo-c.json",
+      "audience": "https://repo-c.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "presented-by-other-subject",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://keys.example.org/01JMA0000000000000000000D4",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "MEMBER_MISMATCH"
+      }
+    },
+    {
+      "name": "expired-at-valid-until",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:15:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "ASSERTION_EXPIRED"
+      }
+    },
+    {
+      "name": "before-valid-from",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T11:59:59.999Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "ASSERTION_NOT_YET_VALID"
+      }
+    },
+    {
+      "name": "assertion-digest-mismatch",
+      "assertion": "invalid/digest-mismatch.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "ASSERTION_DIGEST_MISMATCH"
+      }
+    },
+    {
+      "name": "issuer-mismatch",
+      "assertion": "invalid/issuer-mismatch.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "ISSUER_MISMATCH"
+      }
+    },
+    {
+      "name": "issuer-not-trusted",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-c.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "ISSUER_UNTRUSTED"
+      }
+    },
+    {
+      "name": "issuer-not-group-origin",
+      "assertion": "invalid/issuer-not-group-origin.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "INVALID_ASSERTION"
+      }
+    },
+    {
+      "name": "lifetime-too-long",
+      "assertion": "invalid/lifetime-too-long.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "INVALID_ASSERTION"
+      }
+    },
+    {
+      "name": "capability-too-short",
+      "assertion": "invalid/short-capability.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "INVALID_ASSERTION"
+      }
+    },
+    {
+      "name": "key-unknown",
+      "assertion": "invalid/unknown-key.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "KEY_UNKNOWN"
+      }
+    },
+    {
+      "name": "key-retired-before-issue",
+      "assertion": "invalid/retired-key.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "KEY_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "key-retired-after-issue",
+      "assertion": "assertion-retired-key-before-retirement.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-05-01T00:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "cross-type-signature",
+      "assertion": "invalid/cross-type-signature.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "BAD_SIGNATURE"
+      }
+    },
+    {
+      "name": "controller-base-not-trusted",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "CONTROLLER_UNTRUSTED"
+      }
+    },
+    {
+      "name": "controller-suspended",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": "controller-status.suspended.json",
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "CONTROLLER_NOT_ACTIVE"
+      }
+    },
+    {
+      "name": "controller-status-missing",
+      "assertion": "assertion.json",
+      "audience": "https://repo.example.org",
+      "subject": "https://id.other.example/01JMA0000000000000000000C3",
+      "now": "2026-06-01T12:05:00.000Z",
+      "trustedGroupRepositories": [
+        "https://repo-a.example.org"
+      ],
+      "trustedIdentityBases": [
+        "https://keys.example.org",
+        "https://id.other.example"
+      ],
+      "issuerKeys": "issuer-keys.json",
+      "controllerStatus": null,
+      "assertionStatus": null,
+      "requireStatus": false,
+      "expect": {
+        "valid": false,
+        "reason": "CONTROLLER_NOT_ACTIVE"
+      }
+    }
+  ]
+}

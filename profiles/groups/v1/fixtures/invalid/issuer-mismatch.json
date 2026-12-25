@@ -1,0 +1,28 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/groups/v1",
+  "type": "FieldCellMembershipAssertionEnvelope",
+  "version": "1",
+  "assertion": {
+    "profile": "https://use.fieldcell.org/profiles/groups/v1",
+    "type": "FieldCellMembershipAssertion",
+    "version": "1",
+    "id": "https://repo-a.example.org/ag/01JMF0000000000000000000H1/assertions/a2tra2tra2tra2tra2traw",
+    "group": "https://repo-a.example.org/ag/01JMF0000000000000000000H1",
+    "member": "https://id.other.example/01JMA0000000000000000000C3",
+    "role": "member",
+    "audience": "https://repo.example.org",
+    "issuer": "https://repo-a.example.org",
+    "controller": "https://keys.example.org/01JMA0000000000000000000A1",
+    "issuedAt": "2026-06-01T12:00:00.000Z",
+    "validFrom": "2026-06-01T12:00:00.000Z",
+    "validUntil": "2026-06-01T12:15:00.000Z",
+    "membershipRevision": 3,
+    "status": "https://repo-a.example.org/ag/01JMF0000000000000000000H1/assertions/a2tra2tra2tra2tra2traw/status"
+  },
+  "assertionDigest": "jcs-sha256-2d8_gK3-Qc2wieQ8-2h2VhhQxnLWUJFpUtwPKZqjYvE",
+  "signature": {
+    "issuer": "https://repo-c.example.org",
+    "keyId": "e97f09bf9f520a43bcaa231359f3207a0b8c7e53436ffd8dff7287c31097e3fc",
+    "signature": "Jn5lAB0zi05FgWNZPUFx-tH5f_H7mQs4UEziNSfa0Kg5UZV7FRvtOrv7bbK4Fu5pbn9PucaMWvY_ryl4ovkxAg"
+  }
+}

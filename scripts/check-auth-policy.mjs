@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Reference semantic verification for FieldCell auth v1 and access v1 fixtures.
+// Reference semantic verification for FieldCell auth v1, access v1 and access v2 fixtures.
 // Uses only Node.js built-ins; JSON Schema remains the normative shape contract.
 
 import { createPublicKey, verify } from "node:crypto";
@@ -10,6 +10,9 @@ import { canonicalize, jcsDigest } from "./check-package.mjs";
 
 export const AUTH_PROFILE = "https://use.fieldcell.org/profiles/auth/v1";
 export const ACCESS_PROFILE = "https://use.fieldcell.org/profiles/access/v1";
+export const ACCESS_V2_PROFILE = "https://use.fieldcell.org/profiles/access/v2";
+export const ACCESS_PROFILES = [ACCESS_PROFILE, ACCESS_V2_PROFILE];
+const ACCESS_VERSION = { [ACCESS_PROFILE]: "1", [ACCESS_V2_PROFILE]: "2" };
 export const MAX_CHALLENGE_SECONDS = 300;
 export const PERMISSIONS = ["discover", "read", "contribute", "manage", "publish"];
 
@@ -34,8 +37,8 @@ export function authSigningInput(challengeDigest, signer, keyId) {
 }
 
 /** The object whose JCS UTF-8 bytes an issuer signs for any access-profile resource. */
-export function accessSigningInput(resourceType, resourceDigest, signer, keyId) {
-  return { type: "FieldCellAccessSignatureInput", profile: ACCESS_PROFILE, resourceType, resourceDigest, signer, keyId };
+export function accessSigningInput(resourceType, resourceDigest, signer, keyId, profile = ACCESS_PROFILE) {
+  return { type: "FieldCellAccessSignatureInput", profile, resourceType, resourceDigest, signer, keyId };
 }
 
 export function accessReleaseUri(resourceId, resourceDigest) {
@@ -47,7 +50,7 @@ export function impliedPermissions(permission) {
   return IMPLIED[permission] ?? [];
 }
 
-function isHttps(value) {
+export function isHttps(value) {
   if (typeof value !== "string" || !value.startsWith("https://") || /\s/u.test(value) || value.length > 2048) return false;
   try {
     new URL(value);
@@ -57,21 +60,28 @@ function isHttps(value) {
   }
 }
 
-function isOrigin(value) {
+export function isOrigin(value) {
   if (!isHttps(value)) return false;
   const url = new URL(value);
   return url.origin === value;
 }
 
-function isUtc(value) {
+/** A group ID is `{repository origin}/ag/{segment}` (groups v1 GRP-1). */
+export function isGroupId(value) {
+  if (!isHttps(value)) return false;
+  const marker = value.indexOf("/ag/", "https://".length);
+  return marker > 0 && isOrigin(value.slice(0, marker)) && SEGMENT.test(value.slice(marker + "/ag/".length));
+}
+
+export function isUtc(value) {
   return typeof value === "string" && UTC.test(value) && !Number.isNaN(Date.parse(value));
 }
 
-function isObject(value) {
+export function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function hasExactly(value, members) {
+export function hasExactly(value, members) {
   return isObject(value) && canonicalize(Object.keys(value).sort()) === canonicalize([...members].sort());
 }
 
@@ -82,7 +92,7 @@ function isSignature(value) {
     && typeof value.signature === "string" && SIGNATURE.test(value.signature);
 }
 
-function ed25519Verify(jwk, message, signature) {
+export function ed25519Verify(jwk, message, signature) {
   if (jwk?.kty !== "OKP" || jwk?.crv !== "Ed25519" || typeof jwk?.x !== "string") return false;
   const key = createPublicKey({ key: { kty: "OKP", crv: "Ed25519", x: jwk.x }, format: "jwk" });
   return verify(null, Buffer.from(canonicalize(message), "utf8"), key, Buffer.from(signature, "base64url"));
@@ -104,7 +114,7 @@ export function identityUnderTrustedBase(identity, trustedIdentityBases) {
   });
 }
 
-function identityIdOf(identity) {
+export function identityIdOf(identity) {
   return identity.slice(identity.lastIndexOf("/") + 1);
 }
 
@@ -200,19 +210,25 @@ function idMatchesTarget(resource) {
   return resource.id.startsWith(prefix) && SEGMENT.test(resource.id.slice(prefix.length));
 }
 
-function grantShapeOk(grant) {
+/** v1 reserves `group` (rejected later as PRINCIPAL_UNSUPPORTED); v2 requires a GRP-1 group ID. */
+function principalShapeOk(principal, profile) {
+  if (!hasExactly(principal, ["type", "id"])) return false;
+  if (principal.type === "identity") return isHttps(principal.id);
+  if (principal.type !== "group") return false;
+  return profile === ACCESS_PROFILE ? isHttps(principal.id) : isGroupId(principal.id);
+}
+
+function grantShapeOk(grant, profile) {
   return hasExactly(grant, ["principal", "permission"])
-    && hasExactly(grant.principal, ["type", "id"])
-    && (grant.principal.type === "identity" || grant.principal.type === "group")
-    && isHttps(grant.principal.id)
+    && principalShapeOk(grant.principal, profile)
     && PERMISSIONS.includes(grant.permission);
 }
 
 export function accessResourceShapeOk(resource) {
   const members = isObject(resource) ? RESOURCE_MEMBERS[resource.type] : undefined;
   if (!members || !hasExactly(resource, members)) return false;
-  const common = resource.profile === ACCESS_PROFILE
-    && resource.version === "1"
+  const common = Object.hasOwn(ACCESS_VERSION, resource.profile)
+    && resource.version === ACCESS_VERSION[resource.profile]
     && isHttps(resource.id)
     && isHttps(resource.target)
     && isHttps(resource.issuer)
@@ -223,7 +239,7 @@ export function accessResourceShapeOk(resource) {
     case "FieldCellAccessPolicy":
       return isSequence(resource.sequence)
         && Array.isArray(resource.grants) && resource.grants.length <= 1000
-        && resource.grants.every(grantShapeOk);
+        && resource.grants.every((grant) => grantShapeOk(grant, resource.profile));
     case "FieldCellVisibilityPolicy":
       return isSequence(resource.sequence) && Object.hasOwn(VISIBILITY_PERMISSIONS, resource.visibility);
     case "FieldCellDelegation":
@@ -242,20 +258,27 @@ export function accessResourceShapeOk(resource) {
  * Verify one signed access envelope. `keysByIdentity` maps an identity URI to its `keys.json`.
  * The signing key must have been active at `resource.issuedAt`; later key revocation does not
  * invalidate an accepted release (historical key policy is deferred to fc-interop-v1).
+ * `profiles` lists the access profiles the verifier implements; a repository without access v2
+ * passes `[ACCESS_PROFILE]` and must reject v2 releases at ingestion (access v2 AV2-4).
  */
-export function verifyAccessEnvelope({ envelope, keysByIdentity }) {
+export function verifyAccessEnvelope({ envelope, keysByIdentity, profiles = ACCESS_PROFILES }) {
   const fail = (reason) => ({ valid: false, reason });
+  if (isObject(envelope) && Object.hasOwn(ACCESS_VERSION, envelope.profile) && !profiles.includes(envelope.profile)) {
+    return fail("PROFILE_UNSUPPORTED");
+  }
   const ok = hasExactly(envelope, ENVELOPE_MEMBERS)
-    && envelope.profile === ACCESS_PROFILE
+    && Object.hasOwn(ACCESS_VERSION, envelope.profile)
     && envelope.type === "FieldCellAccessEnvelope"
-    && envelope.version === "1"
+    && envelope.version === ACCESS_VERSION[envelope.profile]
     && typeof envelope.resourceDigest === "string" && DIGEST.test(envelope.resourceDigest)
     && typeof envelope.release === "string"
     && isSignature(envelope.signature)
-    && accessResourceShapeOk(envelope.resource);
+    && accessResourceShapeOk(envelope.resource)
+    && envelope.resource.profile === envelope.profile;
   if (!ok) return fail("INVALID_RESOURCE");
   const { resource, signature } = envelope;
-  if (resource.type === "FieldCellAccessPolicy" && resource.grants.some((grant) => grant.principal.type !== "identity")) {
+  if (resource.profile === ACCESS_PROFILE && resource.type === "FieldCellAccessPolicy"
+    && resource.grants.some((grant) => grant.principal.type !== "identity")) {
     return fail("PRINCIPAL_UNSUPPORTED");
   }
   const resourceDigest = jcsDigest(resource);
@@ -269,7 +292,7 @@ export function verifyAccessEnvelope({ envelope, keysByIdentity }) {
     : undefined;
   if (!entry) return fail("KEY_UNKNOWN");
   if (!keyActiveAt(entry, resource.issuedAt)) return fail("KEY_NOT_ACTIVE");
-  const input = accessSigningInput(resource.type, resourceDigest, signature.signer, signature.keyId);
+  const input = accessSigningInput(resource.type, resourceDigest, signature.signer, signature.keyId, resource.profile);
   if (!ed25519Verify(entry.jwk, input, signature.signature)) return fail("BAD_SIGNATURE");
   return { valid: true, release, resource, resourceDigest };
 }
@@ -280,13 +303,15 @@ export function verifyAccessEnvelope({ envelope, keysByIdentity }) {
  * `authority` is the target authority (the controller the authoritative repository records for the
  * target; publishing never changes it). `baseVisibility` applies until a visibility policy
  * takes effect. Returns one outcome per input envelope ("effective" or a rejection reason) plus
- * the effective visibility, grants and delegates.
+ * the effective visibility, identity grants, group grants and delegates.
  */
-export function evaluateAccessState({ target, authority, baseVisibility = "private", envelopes, keysByIdentity, now }) {
+export function evaluateAccessState({
+  target, authority, baseVisibility = "private", envelopes, keysByIdentity, now, profiles = ACCESS_PROFILES,
+}) {
   const results = new Array(envelopes.length);
   const verified = [];
   envelopes.forEach((envelope, index) => {
-    const result = verifyAccessEnvelope({ envelope, keysByIdentity });
+    const result = verifyAccessEnvelope({ envelope, keysByIdentity, profiles });
     if (!result.valid) results[index] = result.reason;
     else if (result.resource.target !== target) results[index] = "TARGET_MISMATCH";
     else verified.push({ ...result, index });
@@ -333,10 +358,12 @@ export function evaluateAccessState({ target, authority, baseVisibility = "priva
   let visibility = baseVisibility;
   let visibilitySource;
   const grants = new Map();
+  const groupGrants = new Map();
   const addGrant = (principal, permission, source) => {
-    const entries = grants.get(principal) ?? [];
+    const map = principal.type === "group" ? groupGrants : grants;
+    const entries = map.get(principal.id) ?? [];
     entries.push({ permission, source });
-    grants.set(principal, entries);
+    map.set(principal.id, entries);
   };
   for (const [lineage, releases] of [...lineages.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (revoked.has(lineage)) {
@@ -364,18 +391,20 @@ export function evaluateAccessState({ target, authority, baseVisibility = "priva
         visibility = head.resource.visibility;
         visibilitySource = head.release;
       } else {
-        for (const grant of head.resource.grants) addGrant(grant.principal.id, grant.permission, head.release);
+        for (const grant of head.resource.grants) addGrant(grant.principal, grant.permission, head.release);
       }
     }
   }
-  return { target, authority, visibility, visibilitySource, grants, delegates, outcomes: results };
+  return { target, authority, visibility, visibilitySource, grants, groupGrants, delegates, outcomes: results };
 }
 
 /**
  * Decide whether `principal` (an identity URI, or null for an anonymous caller) holds `permission`.
- * Default deny; the authority holds every permission; grants are allow-only.
+ * Default deny; the authority holds every permission; grants are allow-only. `groups` lists the
+ * group IDs the caller has already established current, valid membership of (groups v1); the
+ * caller is responsible for assertion verification and any required live status check.
  */
-export function decide(state, principal, permission) {
+export function decide(state, principal, permission, groups = []) {
   if (!PERMISSIONS.includes(permission)) return { allow: false, reason: "UNKNOWN_PERMISSION", sources: [] };
   if (principal && principal === state.authority) return { allow: true, reason: "OWNER", sources: [] };
   if (principal && permission !== "publish" && state.delegates.has(principal)
@@ -387,6 +416,12 @@ export function decide(state, principal, permission) {
       .filter((grant) => impliedPermissions(grant.permission).includes(permission))
       .map((grant) => grant.source);
     if (sources.length > 0) return { allow: true, reason: "GRANT", sources: [...new Set(sources)].sort() };
+    const groupSources = groups.flatMap((group) => (state.groupGrants?.get(group) ?? [])
+      .filter((grant) => impliedPermissions(grant.permission).includes(permission))
+      .map((grant) => grant.source));
+    if (groupSources.length > 0) {
+      return { allow: true, reason: "GROUP_GRANT", sources: [...new Set(groupSources)].sort() };
+    }
   }
   if (VISIBILITY_PERMISSIONS[state.visibility]?.includes(permission)) {
     return { allow: true, reason: "VISIBILITY", sources: state.visibilitySource ? [state.visibilitySource] : [] };
@@ -436,7 +471,7 @@ function checkAccessFixtures(base, vectors, load) {
   );
   for (const test of vectors.envelopeCases) {
     const envelope = load(test.envelope);
-    const result = verifyAccessEnvelope({ envelope, keysByIdentity });
+    const result = verifyAccessEnvelope({ envelope, keysByIdentity, profiles: test.profiles });
     const actual = result.valid ? { valid: true, release: result.release } : { valid: false, reason: result.reason };
     compare(failures, `envelope case ${test.name}`, test.expect, actual);
   }
@@ -453,8 +488,9 @@ function checkAccessFixtures(base, vectors, load) {
     compare(failures, `scenario ${scenario.name} outcomes`, scenario.expectOutcomes, outcomes);
     compare(failures, `scenario ${scenario.name} visibility`, scenario.expectVisibility, state.visibility);
     for (const query of scenario.decisions) {
-      const { allow, reason } = decide(state, query.principal, query.permission);
-      compare(failures, `scenario ${scenario.name} ${query.principal ?? "anonymous"} ${query.permission}`, query.expect, { allow, reason });
+      const { allow, reason } = decide(state, query.principal, query.permission, query.groups);
+      const label = `${query.principal ?? "anonymous"} ${query.permission}${query.groups ? ` groups=${query.groups.join(",")}` : ""}`;
+      compare(failures, `scenario ${scenario.name} ${label}`, query.expect, { allow, reason });
     }
   }
   return failures;
@@ -465,7 +501,7 @@ export function checkFixtures(directory) {
   const vectors = readJson(join(base, "vectors.json"));
   const load = (path) => (path === undefined ? undefined : readJson(join(base, path)));
   if (vectors.profile === AUTH_PROFILE) return checkAuthFixtures(base, vectors, load);
-  if (vectors.profile === ACCESS_PROFILE) return checkAccessFixtures(base, vectors, load);
+  if (vectors.profile === ACCESS_PROFILE || vectors.profile === ACCESS_V2_PROFILE) return checkAccessFixtures(base, vectors, load);
   return [`unknown vectors profile ${vectors.profile}`];
 }
 

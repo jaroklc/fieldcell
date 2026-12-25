@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/access/v2/access-policy.schema.json",
+  "title": "FieldCell access policy v2",
+  "description": "The complete set of allow-only grants one policy lineage gives on one target. id MUST be {target}/policies/{segment}. A higher sequence in the same lineage supersedes lower ones, including access v1 releases of the same lineage. A group principal grants the permission to every current member of that groups v1 group.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "id", "target", "issuer", "issuedAt", "sequence", "grants"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellAccessPolicy" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "target": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuer": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "sequence": { "$ref": "common.schema.json#/$defs/sequence" },
+    "grants": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["principal", "permission"],
+        "properties": {
+          "principal": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "id"],
+                "properties": {
+                  "type": { "const": "identity" },
+                  "id": { "$ref": "common.schema.json#/$defs/httpsUri" }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "id"],
+                "properties": {
+                  "type": { "const": "group" },
+                  "id": { "$ref": "common.schema.json#/$defs/groupId" }
+                }
+              }
+            ]
+          },
+          "permission": { "$ref": "common.schema.json#/$defs/permission" }
+        }
+      }
+    }
+  }
+}

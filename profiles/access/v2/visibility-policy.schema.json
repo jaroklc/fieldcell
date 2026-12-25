@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/access/v2/visibility-policy.schema.json",
+  "title": "FieldCell visibility policy v2",
+  "description": "Visibility of one target. id MUST be exactly {target}/visibility, so every target has one visibility lineage ordered by sequence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "id", "target", "issuer", "issuedAt", "sequence", "visibility"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellVisibilityPolicy" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "target": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuer": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "sequence": { "$ref": "common.schema.json#/$defs/sequence" },
+    "visibility": { "enum": ["private", "unlisted", "public"] }
+  }
+}

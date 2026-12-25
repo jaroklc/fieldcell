@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/access/v2/delegation.schema.json",
+  "title": "FieldCell delegation v2",
+  "description": "The target authority delegates manage over one target to one identity for [validFrom, validUntil). id MUST be {target}/delegations/{segment}. Delegates cannot re-delegate or grant publish.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "id", "target", "issuer", "issuedAt", "delegate", "permission", "validFrom", "validUntil"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellDelegation" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "target": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuer": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "delegate": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "permission": { "const": "manage" },
+    "validFrom": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "validUntil": { "$ref": "common.schema.json#/$defs/utcDateTime" }
+  }
+}

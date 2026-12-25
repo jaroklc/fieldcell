@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/groups/v1/issuer-keys.schema.json",
+  "title": "FieldCell group issuer keys v1",
+  "description": "Published at {issuer}/.well-known/fieldcell/group-issuer-keys.json with Cache-Control max-age of at most 60 seconds. keyId MUST equal the SHA-256 hex of JCS {crv, kty, x}. A key verifies an assertion only if activatedAt <= assertion.issuedAt and, when retired, assertion.issuedAt < retiredAt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "issuer", "keys", "updatedAt"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellGroupIssuerKeys" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "issuer": { "$ref": "common.schema.json#/$defs/origin" },
+    "keys": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["keyId", "jwk", "status", "activatedAt"],
+        "properties": {
+          "keyId": { "$ref": "common.schema.json#/$defs/keyId" },
+          "jwk": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kty", "crv", "x"],
+            "properties": {
+              "kty": { "const": "OKP" },
+              "crv": { "const": "Ed25519" },
+              "x": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" }
+            }
+          },
+          "status": { "enum": ["active", "retired"] },
+          "activatedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+          "retiredAt": { "$ref": "common.schema.json#/$defs/utcDateTime" }
+        },
+        "if": { "properties": { "status": { "const": "retired" } } },
+        "then": { "required": ["retiredAt"] },
+        "else": { "not": { "required": ["retiredAt"] } }
+      }
+    },
+    "updatedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" }
+  }
+}

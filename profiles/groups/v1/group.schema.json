@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/groups/v1/group.schema.json",
+  "title": "FieldCell group descriptor v1",
+  "description": "The only group document a repository serves, and only to callers the visibility allows. It never carries members, member counts or membership revisions. controller is the identity the authoritative repository records for the group.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "id", "controller", "visibility"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellGroup" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/groupId" },
+    "controller": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "visibility": { "enum": ["public", "private", "hidden"] },
+    "displayName": {
+      "description": "NFC, no leading or trailing whitespace, no control or bidirectional formatting characters.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]+$"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/groups/v1/membership-assertion.schema.json",
+  "title": "FieldCell membership assertion v1",
+  "description": "States that one member holds one role in one group, for one audience repository. issuer MUST equal the origin of group; status MUST be {id}/status; issuedAt <= validFrom < validUntil and validUntil - issuedAt <= 15 minutes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile", "type", "version", "id", "group", "member", "role", "audience", "issuer", "controller",
+    "issuedAt", "validFrom", "validUntil", "membershipRevision", "status"
+  ],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellMembershipAssertion" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/assertionId" },
+    "group": { "$ref": "common.schema.json#/$defs/groupId" },
+    "member": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "role": { "$ref": "common.schema.json#/$defs/role" },
+    "audience": { "$ref": "common.schema.json#/$defs/origin" },
+    "issuer": { "$ref": "common.schema.json#/$defs/origin" },
+    "controller": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "issuedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "validFrom": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "validUntil": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "membershipRevision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "status": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/?#\\s]+/ag/[A-Za-z0-9_-]{1,64}/assertions/[A-Za-z0-9_-]{22}/status$",
+      "maxLength": 2048
+    }
+  }
+}

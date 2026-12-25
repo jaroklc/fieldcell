@@ -1,0 +1,30 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/groups/v1",
+  "type": "FieldCellGroupIssuerKeys",
+  "version": "1",
+  "issuer": "https://repo-a.example.org",
+  "keys": [
+    {
+      "keyId": "e97f09bf9f520a43bcaa231359f3207a0b8c7e53436ffd8dff7287c31097e3fc",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "SAdaWX5yGhVuLgeZ3lzAxTJNxufq8c3UYlCGjsUyFd0"
+      },
+      "status": "active",
+      "activatedAt": "2026-05-01T00:00:00.000Z"
+    },
+    {
+      "keyId": "e7d0982e2e56e5c8bec2759cbfb330ad4335fa1ebbb28a23ecac4b8664a7ff86",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "XiEsCYDks5_AlyETSqAhCTdO39JgwNPQPLUByNZUV6k"
+      },
+      "status": "retired",
+      "activatedAt": "2026-01-01T00:00:00.000Z",
+      "retiredAt": "2026-05-01T00:00:00.000Z"
+    }
+  ],
+  "updatedAt": "2026-05-01T00:00:00.000Z"
+}
