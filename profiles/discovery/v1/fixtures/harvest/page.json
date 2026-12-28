@@ -1,0 +1,15 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/discovery/v1",
+  "type": "FieldCellHarvestPage",
+  "version": "1",
+  "page": 0,
+  "records": [
+    {
+      "id": "https://library.example.org/g/01JMF0000000000000000000M1",
+      "updatedAt": "2026-12-01T00:00:00.000Z",
+      "contentHash": "abc123",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "citation": null
+    }
+  ]
+}

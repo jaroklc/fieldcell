@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/discovery/v1/similar-request.schema.json",
+  "title": "FieldCell similar request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "id": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "role": { "$ref": "common.schema.json#/$defs/role" },
+    "cursor": { "$ref": "common.schema.json#/$defs/cursor" }
+  },
+  "anyOf": [{ "required": ["text"] }, { "required": ["id"] }]
+}

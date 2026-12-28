@@ -1,0 +1,12 @@
+{
+  "id": "https://library.example.org/c/01JMF0000000000000000000A1",
+  "role": "alternative",
+  "owningModel": "https://library.example.org/g/01JMF0000000000000000000M1",
+  "matchReason": "hybrid",
+  "allowedReuseActions": [
+    "reference",
+    "fork"
+  ],
+  "label": "Urban bicycle commute",
+  "description": "Daily travel by bicycle inside the city."
+}
