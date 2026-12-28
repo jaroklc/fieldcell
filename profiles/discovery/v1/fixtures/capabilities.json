@@ -1,0 +1,25 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/discovery/v1",
+  "type": "FieldCellRepositoryCapabilities",
+  "version": "1",
+  "repository": "https://repo.example.org",
+  "publicationBases": [
+    "https://library.example.org",
+    "https://cdn.example.org"
+  ],
+  "harvest": {
+    "head": "https://library.example.org/harvest/head.json",
+    "changes": "https://repo.example.org/harvest/changes"
+  },
+  "search": {
+    "query": "https://repo.example.org/search",
+    "similar": "https://repo.example.org/search/similar",
+    "overlap": "https://repo.example.org/search/overlap",
+    "anonymous": true
+  },
+  "reuse": {
+    "reference": "https://repo.example.org/models/import",
+    "fork": "https://repo.example.org/models/import",
+    "authenticated": true
+  }
+}

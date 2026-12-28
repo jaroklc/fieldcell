@@ -1,0 +1,13 @@
+{
+  "id": "https://cdn.example.org/c/01JMF0000000000000000000A9",
+  "releaseDigest": "jcs-sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "role": "alternative",
+  "owningModel": "https://cdn.example.org/g/01JMF0000000000000000000M2",
+  "matchReason": "lexical",
+  "allowedReuseActions": [
+    "reference",
+    "fork"
+  ],
+  "label": "Alias-host alternative",
+  "description": "Daily travel by bicycle inside the city."
+}

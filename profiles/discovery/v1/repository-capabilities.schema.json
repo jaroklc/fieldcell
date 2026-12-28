@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/discovery/v1/repository-capabilities.schema.json",
+  "title": "FieldCell repository capabilities v1",
+  "description": "Served at {repository}/.well-known/fieldcell/repository.json. Unsigned operational contract. Never includes Typesense keys, embedding infrastructure or private resource metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "repository", "publicationBases", "harvest", "search", "reuse"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellRepositoryCapabilities" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "repository": { "$ref": "common.schema.json#/$defs/origin" },
+    "publicationBases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/origin" }
+    },
+    "harvest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["head", "changes"],
+      "properties": {
+        "head": { "$ref": "common.schema.json#/$defs/httpsUri" },
+        "changes": { "$ref": "common.schema.json#/$defs/httpsUri" }
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["query", "similar", "overlap", "anonymous"],
+      "properties": {
+        "query": { "$ref": "common.schema.json#/$defs/httpsUri" },
+        "similar": { "$ref": "common.schema.json#/$defs/httpsUri" },
+        "overlap": { "$ref": "common.schema.json#/$defs/httpsUri" },
+        "anonymous": { "type": "boolean" }
+      }
+    },
+    "reuse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "fork", "authenticated"],
+      "properties": {
+        "reference": { "$ref": "common.schema.json#/$defs/httpsUri" },
+        "fork": { "$ref": "common.schema.json#/$defs/httpsUri" },
+        "authenticated": { "const": true }
+      }
+    }
+  }
+}

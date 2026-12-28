@@ -17,6 +17,7 @@ The FieldCell model is part of an initiative to enable global publication and re
 - `profiles/access/v1/`: Signed, portable access policies, visibility, delegations and revocations, with decision scenarios.
 - `profiles/access/v2/`: Access v1 with group principals, plus cross-version lineage rules and group-grant decision scenarios.
 - `profiles/groups/v1/`: Hidden-by-default groups and short-lived, audience-bound membership assertions that never expose a roster, with conformance vectors.
+- `profiles/discovery/v1/`: Repository capability, harvest, hybrid search hits and reuse actions for public signed fragments, with conformance vectors.
 - `docs/adr/`: Architecture decisions, starting with identity profiles and account links.
 - `examples/`: A GDP series, a two-country panel, a decision group, and invalid series documents.
 - `historical/v0.5.2/`: The previous schema and context, and a transcription of the dissertation’s Appendix C cell.

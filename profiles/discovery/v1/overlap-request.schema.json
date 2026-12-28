@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/discovery/v1/overlap-request.schema.json",
+  "title": "FieldCell overlap request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["alternatives"],
+  "properties": {
+    "alternatives": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "description": { "type": "string", "maxLength": 4000 },
+          "parentLabel": { "type": "string", "minLength": 1, "maxLength": 500 }
+        }
+      }
+    },
+    "cursor": { "$ref": "common.schema.json#/$defs/cursor" }
+  }
+}

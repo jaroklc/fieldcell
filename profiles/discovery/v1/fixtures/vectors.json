@@ -1,0 +1,260 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/discovery/v1",
+  "description": "Deterministic discovery v1 conformance vectors. Documents are unsigned.",
+  "similarityFloor": 0.75,
+  "overlap": {
+    "minMatches": 2,
+    "minFraction": 0.5
+  },
+  "documentCases": [
+    {
+      "name": "capabilities",
+      "kind": "capabilities",
+      "document": "capabilities.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "alternative-hit",
+      "kind": "hit",
+      "document": "hits/alternative.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "sub-alternative-hit",
+      "kind": "hit",
+      "document": "hits/sub-alternative.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "alias-host-hit",
+      "kind": "hit",
+      "document": "hits/alias-host.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "empty-response",
+      "kind": "response",
+      "document": "responses/empty.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "similar-response",
+      "kind": "response",
+      "document": "responses/similar.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "harvest-record",
+      "kind": "harvestRecord",
+      "document": "harvest/record.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "harvest-head",
+      "kind": "harvestHead",
+      "document": "harvest/head.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "harvest-page",
+      "kind": "harvestPage",
+      "document": "harvest/page.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "similar-request",
+      "kind": "similarRequest",
+      "document": "requests/similar.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "overlap-request",
+      "kind": "overlapRequest",
+      "document": "requests/overlap.json",
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "capabilities-with-key",
+      "kind": "capabilities",
+      "document": "invalid/capabilities-with-key.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "hit-missing-digest",
+      "kind": "hit",
+      "document": "invalid/hit-missing-digest.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "hit-private-role",
+      "kind": "hit",
+      "document": "invalid/hit-private-role.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "response-forced-hit",
+      "kind": "response",
+      "document": "invalid/response-forced-hit.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "harvest-missing-license",
+      "kind": "harvestRecord",
+      "document": "invalid/harvest-missing-license.json",
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "overlap-empty",
+      "kind": "overlapRequest",
+      "document": "invalid/overlap-empty.json",
+      "expect": {
+        "valid": false
+      }
+    }
+  ],
+  "similarityCases": [
+    {
+      "name": "above-floor",
+      "cosine": 0.81,
+      "lexical": "none",
+      "expect": {
+        "keep": true
+      }
+    },
+    {
+      "name": "below-floor",
+      "cosine": 0.74,
+      "lexical": "none",
+      "expect": {
+        "keep": false
+      }
+    },
+    {
+      "name": "near-exact-below-floor",
+      "cosine": 0.4,
+      "lexical": "near-exact",
+      "expect": {
+        "keep": true
+      }
+    },
+    {
+      "name": "exact-below-floor",
+      "cosine": 0.1,
+      "lexical": "exact",
+      "expect": {
+        "keep": true
+      }
+    }
+  ],
+  "overlapCases": [
+    {
+      "name": "half-and-two",
+      "draftLeaves": 4,
+      "matches": 2,
+      "expect": {
+        "overlap": true
+      }
+    },
+    {
+      "name": "one-match-not-enough",
+      "draftLeaves": 4,
+      "matches": 1,
+      "expect": {
+        "overlap": false
+      }
+    },
+    {
+      "name": "two-matches-below-half",
+      "draftLeaves": 6,
+      "matches": 2,
+      "expect": {
+        "overlap": false
+      }
+    },
+    {
+      "name": "single-leaf-must-match",
+      "draftLeaves": 1,
+      "matches": 1,
+      "expect": {
+        "overlap": true
+      }
+    },
+    {
+      "name": "single-leaf-miss",
+      "draftLeaves": 1,
+      "matches": 0,
+      "expect": {
+        "overlap": false
+      }
+    }
+  ],
+  "reuseCases": [
+    {
+      "name": "public-hit-offers-reuse",
+      "visibility": "public",
+      "signed": true,
+      "expect": {
+        "actions": [
+          "reference",
+          "fork"
+        ]
+      }
+    },
+    {
+      "name": "unlisted-omitted",
+      "visibility": "unlisted",
+      "signed": true,
+      "expect": {
+        "actions": []
+      }
+    },
+    {
+      "name": "private-omitted",
+      "visibility": "private",
+      "signed": true,
+      "expect": {
+        "actions": []
+      }
+    },
+    {
+      "name": "unsigned-omitted",
+      "visibility": "public",
+      "signed": false,
+      "expect": {
+        "actions": []
+      }
+    }
+  ]
+}

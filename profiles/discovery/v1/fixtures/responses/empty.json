@@ -1,0 +1,6 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/discovery/v1",
+  "type": "FieldCellDiscoveryResponse",
+  "version": "1",
+  "hits": []
+}

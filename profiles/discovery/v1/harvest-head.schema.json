@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/discovery/v1/harvest-head.schema.json",
+  "title": "FieldCell harvest head v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "type", "version", "page", "updatedAt", "pageSize"],
+  "properties": {
+    "profile": { "$ref": "common.schema.json#/$defs/profile" },
+    "type": { "const": "FieldCellHarvestHead" },
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "page": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "$ref": "common.schema.json#/$defs/utcDateTime" },
+    "pageSize": { "type": "integer", "minimum": 1, "maximum": 500 }
+  }
+}

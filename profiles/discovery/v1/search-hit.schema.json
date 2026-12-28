@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://use.fieldcell.org/profiles/discovery/v1/search-hit.schema.json",
+  "title": "FieldCell discovery hit v1",
+  "description": "A reusable public signed fragment. id is the stored stable id, including alias-host ids. Never names a private or unlisted resource.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "releaseDigest", "role", "owningModel", "matchReason", "allowedReuseActions"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "releaseDigest": { "$ref": "common.schema.json#/$defs/digest" },
+    "role": { "$ref": "common.schema.json#/$defs/role" },
+    "owningModel": { "$ref": "common.schema.json#/$defs/httpsUri" },
+    "matchReason": { "$ref": "common.schema.json#/$defs/matchReason" },
+    "allowedReuseActions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/reuseAction" }
+    },
+    "label": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "description": { "type": "string", "maxLength": 4000 }
+  }
+}

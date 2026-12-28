@@ -1,0 +1,38 @@
+{
+  "profile": "https://use.fieldcell.org/profiles/discovery/v1",
+  "type": "FieldCellDiscoveryResponse",
+  "version": "1",
+  "hits": [
+    {
+      "id": "https://library.example.org/c/01JMF0000000000000000000A1",
+      "releaseDigest": "jcs-sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "role": "alternative",
+      "owningModel": "https://library.example.org/g/01JMF0000000000000000000M1",
+      "matchReason": "hybrid",
+      "allowedReuseActions": [
+        "reference",
+        "fork"
+      ],
+      "label": "Urban bicycle commute",
+      "description": "Daily travel by bicycle inside the city."
+    },
+    {
+      "id": "https://library.example.org/c/01JMF0000000000000000000A2",
+      "releaseDigest": "jcs-sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "role": "alternative",
+      "owningModel": "https://library.example.org/g/01JMF0000000000000000000M1",
+      "matchReason": "semantic",
+      "allowedReuseActions": [
+        "reference",
+        "fork"
+      ],
+      "label": "E-bike commute",
+      "description": "A sub-alternative of bicycle commute using an electric bicycle."
+    }
+  ],
+  "facets": {
+    "role": {
+      "alternative": 2
+    }
+  }
+}

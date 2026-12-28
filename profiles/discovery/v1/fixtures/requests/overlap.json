@@ -1,0 +1,14 @@
+{
+  "alternatives": [
+    {
+      "label": "Urban bicycle commute"
+    },
+    {
+      "label": "E-bike commute",
+      "parentLabel": "Urban bicycle commute"
+    },
+    {
+      "label": "Walk to the station"
+    }
+  ]
+}
