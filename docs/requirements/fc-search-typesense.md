@@ -38,8 +38,8 @@ query cannot infer private or hidden resource existence.
 | Typesense | Typesense Cloud, one shared cluster. Dev and prod are distinguished by collection naming. Local contract tests still use Docker Typesense. |
 | Embeddings | The repository computes vectors with pinned `sentence-transformers/all-MiniLM-L6-v2` (384 dimensions, L2-normalized) and stores them in Typesense. Typesense does not auto-embed. |
 | Groups | P6 works with groups off. The public index never contains policies, memberships, rosters or group-derived principal metadata (P5 exclusion rules). |
-| UI | P6 ships the API, harvest and capability document first. Portal search and reuse UI is a later increment. |
-| Feature flag | `FC_SEARCH_ENABLED`, default `0` on every stage. Rollback is turning the flag off, then ignoring or rebuilding the index. |
+| UI | P6 ships the API, harvest and capability document first. A later increment added portal search, similar, overlap, published-content reading, and signed-in reference or fork behind the same flag. |
+| Feature flag | `FC_SEARCH_ENABLED`. P6 shipped with default `0`. Deployed stages now default search on; `FC_SEARCH_ENABLED=0` is the override. A missing runtime flag still leaves search off. Rollback is turning the flag off, then ignoring or rebuilding the index. Direct release URLs stay usable. |
 | Anonymous routes | Public exceptions for the capability document, harvest, search, similar, overlap and public content fetch. Reference and fork stay authenticated writes. |
 | fcidp | No P6 change. Identity documents stay at the current keys hosts. |
 | Requirement location | This document; normative decisions move to ADR 0004 and `profiles/discovery/v1`. |
@@ -70,7 +70,7 @@ query cannot infer private or hidden resource existence.
 - Agent guides, MCP and agent drafting (`fc-agent-authoring`). Agents must be able to search
   before they draft.
 - Anonymous local builder (`fc-local-builder`) and mobile/interop (`fc-mobile-ux`, `fc-interop-v1`).
-- Portal search and reuse UI.
+- Shared model reader, visitor scenarios, and insertion of a selected fragment into an open draft.
 - Signed-in discovery of private, granted or group-derived content.
 - Rewriting existing cell ids onto the new publication hostname.
 - Turning `FC_GROUPS_ENABLED` on.
@@ -210,7 +210,8 @@ content.
 ### 4.7 trx2026 repository behavior
 
 - **TRX-S1** Vendor `profiles/discovery/v1` fixtures byte-for-byte. Keep the current portal
-  usable. Put the new search path behind `FC_SEARCH_ENABLED`, default `0`.
+  usable. Put the new search path behind `FC_SEARCH_ENABLED`. P6 shipped with default `0`.
+  Deployed stages now default the flag on unless `FC_SEARCH_ENABLED=0` is set.
 - **TRX-S2** While `FC_SEARCH_ENABLED=0`, new search, similar, overlap and capability routes
   answer `404`, the indexer does not serve queries, and existing authorization, harvest/changes,
   library and publication behavior stay unchanged.
@@ -230,9 +231,10 @@ content.
 
 ### 4.8 User interface
 
-- **UI-S1** P6 does not ship portal search or reuse UI. The portal continues to use the current
-  library. HTTP clients use the discovery endpoints. A later increment may add UI behind the
-  same flag.
+- **UI-S1** P6 shipped the API, harvest and capability document first. A later increment added
+  portal search, similar, overlap, a published-content reader, and signed-in reference or fork
+  behind `FC_SEARCH_ENABLED`. The published-content reader shows release metadata and member
+  links. A shared model reader and insertion into an open draft are later work.
 
 ## 5. Privacy and security requirements
 
@@ -301,8 +303,10 @@ and leave `git status` clean. trx2026 vendors fixtures byte-for-byte.
    at least two, match a published model at cosine `≥ 0.75`. Omit hits below `0.75` unless the
    lexical match is exact or near-exact. A draft with fewer than two leaf alternatives must
    match every leaf alternative.
-6. **Portal UI.** API, harvest and capability document first.
-7. **Feature flag and rollback.** `FC_SEARCH_ENABLED`, default `0`. Rollback by turning the
-   flag off and ignoring or rebuilding the index.
+6. **Portal UI.** API, harvest and capability document first. The later portal search and
+   published-content UI shipped behind the same flag.
+7. **Feature flag and rollback.** `FC_SEARCH_ENABLED`. P6 shipped with default `0`. Deployed
+   stages now default search on; override with `FC_SEARCH_ENABLED=0`. Rollback turns the flag
+   off and ignores or rebuilds the index. Direct release URLs stay usable.
 8. **Anonymous routes.** Public exceptions for capability, harvest, search, similar, overlap
    and public content fetch. Reference and fork stay authenticated writes.
